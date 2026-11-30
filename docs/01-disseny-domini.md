@@ -149,7 +149,9 @@ Un controlador con varias interfaces ("multihomed") puede registrar en el DNS di
 
 ### 2.8 Roles de cada VM y recursos
 
-**Equipo anfitrión (dato aportado):** AMD Ryzen 5 3400G, 4 núcleos y 8 hilos con AMD-V, 16 GB de RAM, con unos 520 GB libres en la partición donde se almacenan las máquinas virtuales.
+**Equipo anfitrión de casa (dato aportado):** AMD Ryzen 5 3400G, 4 núcleos y 8 hilos con AMD-V, 16 GB de RAM, con unos 520 GB libres en la partición donde se almacenan las máquinas virtuales.
+
+**Equipo de clase (dato del inventario del laboratorio, repositorio `asir-lab`):** portátil ASUS ExpertBook B3605CCA, Intel Core Ultra 5 125H, 14 núcleos y 18 hilos, 32 GB de RAM (30 GiB visibles y 26 GiB disponibles el 17/11/2026), con el mismo SSD externo que el PC de casa. Los cálculos de este apartado toman como referencia el equipo más limitado (el de casa).
 
 **Mínimos oficiales de referencia:**
 - Windows Server 2025 con Desktop Experience: 2 GB de RAM como mínimo y 4 GB recomendados; 32 GB de disco como mínimo absoluto.
@@ -175,7 +177,7 @@ Un controlador con varias interfaces ("multihomed") puede registrar en el DNS di
 | Entrega 1 y 2 (un cliente a la vez) | MikroTik + DC01 + 1 cliente | 8,25 GB | unos 7,7 GB |
 | Entrega 3 | MikroTik + DC01 + DC02 + 1 cliente | 12,25 GB (10,25 GB con DC02 Server Core) | unos 3,7 GB (5,7 GB) |
 
-No se encenderán a la vez los dos clientes compatibles junto con ambos controladores: sumarían 16 GB y dejarían sin memoria al anfitrión. La unión de los dos clientes se hace de forma secuencial. Si en algún momento los recursos no permiten una ampliación, se documentará como N/C y se propondrá una prueba viable, como indica el enunciado.
+No se encenderán a la vez los dos clientes compatibles junto con ambos controladores: sumarían 16 GB y dejarían sin memoria al anfitrión. La unión de los dos clientes se hace de forma secuencial. En el portátil de clase esta limitación no se aplica: caben a la vez los dos controladores, los dos clientes compatibles, el cliente Home y la MikroTik (`docs/01-ampliacion-server-core.md`, apartado 3.5). Si en algún momento los recursos no permiten una ampliación, se documentará como N/C y se propondrá una prueba viable, como indica el enunciado.
 
 Los vCPU asignados a las máquinas Windows (2 por VM, máximo 6 en ejecución) caben en los 8 hilos del anfitrión.
 

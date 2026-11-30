@@ -1,6 +1,6 @@
 # Windows Server 2025 · Centralitza, protegeix i verifica
 
-Projecte individual d'ASIX (CIP FP Batoi · Alcoi). Transformar el Windows Server 2025 del laboratori en una infraestructura que gestione identitats, equips i recursos de manera coherent i segura per a una empresa amb una única seu a Alcoi (Direcció, Administració, Comercial, Producció i SAT).
+Proyecto individual de ASIX (CIP FP Batoi · Alcoi). Transformar el Windows Server 2025 del laboratorio en una infraestructura que gestione identidades, equipos y recursos de forma coherente y segura para una empresa con una única sede en Alcoi (Dirección, Administración, Comercial, Producción y SAT).
 
 > Totes les dades són fictícies. Entorn: màquines virtuals.
 

@@ -9,7 +9,7 @@ Proyecto individual de ASIX (CIP FP Batoi · Alcoi). Transformar el Windows Serv
 | Entrega | Reto | Estado |
 |---|---|---|
 | 1 | Auditoría y diseño | Tareas 1 a 7 y ampliación Apte+ (administración gráfica frente a Server Core) completadas. Tareas: 1 (edición y modalidad del servidor), 2 (funciones de los servicios), 3 (ediciones de Windows 11 y unión a dominio), 4 (integración de Linux y macOS), 5 (diseño del dominio), 6 (comunicación y resolución de nombres) y 7 (copia y punto de retorno) |
-| 2 | Dominio y autenticación | En curso. Tareas 1 a 3 (teoría: conceptos de AD, DNS/Kerberos/LDAP/NTLM, políticas de cuenta) documentadas en `docs/02-*.md`; las tareas 4 a 9 son prácticas en el laboratorio |
+| 2 | Dominio y autenticación | En curso. Tareas 1 a 3 (teoría: conceptos de AD, DNS/Kerberos/LDAP/NTLM, políticas de cuenta) documentadas en `docs/02-*.md`; las tareas 4 a 9 son prácticas en el laboratorio. Clientes `PC-COM-01` y `PC-ADM-01` (Windows 11 Pro) preparados con instantánea `limpio-sin-dominio` |
 | 3 | Redundancia y administración (DC02, GPO, SMB, LAPS) | Pendiente |
 | 4 | Seguridad y recuperación | Pendiente |
 

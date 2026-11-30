@@ -157,7 +157,7 @@ Decisión sobre la modalidad: se mantiene Desktop Experience en este servidor. U
 
 ## 5. Procedimiento de retorno, riesgos y limitaciones pendientes
 
-**Retorno:** los comandos ejecutados son de solo lectura, por lo que no requieren punto de retorno. La copia o instantánea previa a los cambios sobre el dominio (AD DS ya está instalado y el servidor ya es controlador, ver `docs/01-disseny-domini.md`) pertenece a la tarea 7 de esta entrega.
+**Retorno:** los comandos ejecutados son de solo lectura, por lo que no requieren punto de retorno. La copia o instantánea previa a instalar AD DS pertenece a la tarea 7 de esta entrega.
 
 **Riesgos:**
 - **Caducidad de la evaluación (15/05/2027 a las 17:08:41):** si el laboratorio se reutiliza después de esa fecha, el servidor dejará de funcionar con normalidad. Al ser el futuro controlador de dominio, afectaría a todo lo que dependa de él. Para el calendario del proyecto no es un problema.

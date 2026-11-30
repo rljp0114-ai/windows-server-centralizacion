@@ -1,7 +1,7 @@
 # Entrega 1 · Diseño del dominio
 
 > Estado: **tarea 5 completada (diseño)** · Última actualización: 2026-11-30
-> El diseño no se ha aplicado todavía: la implantación corresponde a la Entrega 2. Lo que sí se ha ejecutado es la lectura del estado inicial del laboratorio (apartado 3.1).
+> El diseño no se ha aplicado todavía: la implantación corresponde a la Entrega 2. Lo que sí se ha ejecutado es la preparación del servidor limpio (nombre, red e instantánea de partida) y la lectura del estado inicial del laboratorio (apartado 3.1).
 
 Este documento corresponde a la **tarea 5** de la Entrega 1: diseñar el dominio, el nombre DNS, las OU, los grupos, los equipos, los roles de cada VM y los recursos necesarios, manteniendo los cinco departamentos de la empresa y el direccionamiento ya asignado. Sigue el guion obligatorio de seis apartados.
 
@@ -36,12 +36,12 @@ Las recomendaciones históricas de Microsoft que se han consultado son estas:
 |---|---|---|
 | Subdominio de un dominio público propio | Es la práctica recomendada; permite certificados públicos y sincronización con servicios en la nube | La empresa del proyecto es ficticia y no posee ningún dominio registrado |
 | `.local` | Muy extendido | Desaconsejado: puede entrar en conflicto con mDNS, sobre todo con equipos Linux y macOS (que el proyecto estudia en la tarea 4) |
-| `.internal` | Sugerido por una guía antigua de Microsoft frente a `.local` | No coincide con el sufijo ya configurado en el servidor |
-| `asirlab.lan` | Es el **sufijo DNS principal que el servidor ya tiene configurado** (apartado 3.1); es una red aislada | No es un subdominio registrado: no admite certificados públicos ni sincronización con Microsoft Entra |
+| `.internal` | Sugerido por una guía antigua de Microsoft frente a `.local` | Se aparta del nombre `asirlab` empleado en la actividad anterior del laboratorio |
+| `asirlab.lan` | Conserva el nombre `asirlab` de la actividad anterior; es una red aislada | No es un subdominio registrado: no admite certificados públicos ni sincronización con Microsoft Entra |
 
 **Decisión:** nombre DNS **`asirlab.lan`** y nombre NetBIOS **`ASIRLAB`**.
 
-Motivos: es el nombre que ya utiliza el laboratorio, la red es aislada, no se pretende publicar servicios ni sincronizar con la nube y la empresa ficticia no dispone de un dominio registrado. Como el dominio todavía no existe, cambiar este nombre antes de la promoción es una modificación sencilla; no lo será después.
+Motivos: conserva el nombre que ya utilizaba el laboratorio en la actividad anterior, la red es aislada, no se pretende publicar servicios ni sincronizar con la nube y la empresa ficticia no dispone de un dominio registrado. Como el dominio todavía no existe, cambiar este nombre antes de la promoción es una modificación sencilla; no lo será después.
 
 ### 2.2 Estructura: un bosque, un dominio, una sede
 
@@ -145,7 +145,7 @@ El laboratorio ya utiliza la red **192.168.34.0/24**, con la puerta de enlace en
 
 ### 2.7 Un controlador de dominio con una sola interfaz de red
 
-La VM del servidor tiene configuradas en VirtualBox **dos** interfaces: una NAT y otra en la red interna `asir_lab` (apartado 3.1). Un controlador con varias interfaces ("multihomed") puede registrar en el DNS direcciones que no corresponden a la red del dominio, y Microsoft documenta problemas de comunicación y de resolución por esa causa. **Decisión:** DC01 debe usar **una sola interfaz activa**, la de la red interna `asir_lab` (192.168.34.21), y salir a internet por la puerta de enlace 192.168.34.3. La interfaz NAT debe quedar desactivada antes de promocionar el servidor.
+Un controlador con varias interfaces ("multihomed") puede registrar en el DNS direcciones que no corresponden a la red del dominio, y Microsoft documenta problemas de comunicación y de resolución por esa causa. **Decisión:** DC01 usa **una sola interfaz**, la de la red interna `asir_lab` (192.168.34.21), y sale a internet por la puerta de enlace 192.168.34.3. La máquina virtual actual se creó con un único adaptador, de modo que Windows solo ve uno (apartado 3.1); no se añadirá ninguno más.
 
 ### 2.8 Roles de cada VM y recursos
 
@@ -158,13 +158,13 @@ La VM del servidor tiene configuradas en VirtualBox **dos** interfaces: una NAT 
 | VM | Rol | RAM actual | RAM propuesta | vCPU | Disco |
 |---|---|---|---|---|---|
 | MikroTik | Puerta de enlace y salida a internet | 256 MB | 256 MB | no indicado en la captura | 2 GB |
-| DC01 | Primer controlador, AD DS y DNS (Entrega 2) | 2048 MB | **4096 MB** | 2 | 50 GB |
+| DC01 | Primer controlador, AD DS y DNS (Entrega 2) | 4096 MB | 4096 MB | 2 | 50 GB (propuesto) |
 | Cliente Windows 11 Home | Equipo no unible (prueba negativa y acceso SMB con credenciales) | 3072 MB | 3072 MB | 2 | 80 GB |
 | Clientes Windows 11 compatibles (2) | Unión al dominio y pruebas de inicio de sesión | — | **4096 MB** | 2 | 64 GB o más |
 | DC02 | Segundo controlador (Entrega 3) | — | 4096 MB con escritorio; 2048 MB si es Server Core | 2 | 40 a 60 GB |
 
 **Ajustes respecto a la situación actual:**
-- **DC01 pasa de 2 GB a 4 GB**: es el mínimo del fabricante con escritorio, y tras instalar AD DS y DNS el margen de 2 GB es insuficiente.
+- **DC01 tiene 4 GB**: es lo recomendado por el fabricante con escritorio, y tras instalar AD DS y DNS un margen de 2 GB sería insuficiente.
 - **Los clientes compatibles usan 4 GB**: el mínimo de Windows 11. El cliente Home actual funciona con 3 GB y no se modifica, ya que se usará poco.
 - **Disco adicional de DC01**: para los recursos compartidos (Entrega 3) y para las copias de seguridad (Entrega 4) conviene añadir discos virtuales aparte; una copia no debe residir en el mismo disco que lo que protege.
 
@@ -192,10 +192,10 @@ DC01 alojará AD DS y DNS (y, más adelante, los recursos SMB). Con solo dos ser
 | Elemento | Dato observado | Evidencia |
 |---|---|---|
 | Servidor | Windows Server 2025 Standard Evaluation, Desktop Experience (tarea 1) | `evidencies/01/2026-11-30_edicion-A-computerinfo-dism.png` |
-| Nombre del servidor | `WIN-HJM7O5FK7JF` (nombre generado por Windows, sin renombrar) | `evidencies/01/2026-11-30_ipconfig-dc01.png` |
-| Sufijo DNS principal | `asirlab.lan` | idem |
-| Red del servidor | 192.168.34.21/24, puerta de enlace 192.168.34.3, DHCP desactivado, DNS 127.0.0.1 y ::1 | idem |
-| VM del servidor en VirtualBox | 2048 MB, 2 procesadores, disco de 50 GB; adaptador 1 NAT y adaptador 2 en red interna `asir_lab` | `evidencies/01/2026-11-30_vbox-dc01-configuracion.png` |
+| Nombre y pertenencia | Nombre `DC01`; grupo de trabajo `WORKGROUP`; `CsPartOfDomain` falso y rol `StandaloneServer`: **el servidor no pertenece a ningún dominio** | `evidencies/01/2026-11-30_dc01-limpio-identidad.png` |
+| Hardware de la VM | 4 294 496 256 bytes de memoria física (4 GB); 2 procesadores lógicos; un único adaptador de red (`Ethernet`) | `evidencies/01/2026-11-30_dc01-limpio-memoria-cpu.png` |
+| Red del servidor | 192.168.34.21/24, puerta de enlace 192.168.34.3, DHCP desactivado, sufijo DNS principal vacío, DNS 1.1.1.1 (valor temporal) | `evidencies/01/2026-11-30_ipconfig-dc01.png` |
+| Punto de retorno | La ventana de VirtualBox muestra la instantánea `limpio-sin-AD` | idem (título de la ventana) |
 | Cliente | Windows 11 Home 23H2; nombre `DESKTOP-0QFI0TG`; 192.168.34.100/24; puerta 192.168.34.3; DHCP desactivado; **DNS 8.8.8.8 y 1.1.1.1** | `evidencies/01/2026-11-30_ipconfig-cliente.png` |
 | VM del cliente | 3072 MB, 2 procesadores, TPM 2.0, EFI, disco de 80 GB; solo adaptador en la red interna `asir_lab` | `evidencies/01/2026-11-30_vbox-cliente-configuracion.png` |
 | MikroTik | 256 MB; adaptador 1 en modo puente con la interfaz del anfitrión; adaptador 2 en la red interna `asir_lab` | `evidencies/01/2026-11-30_vbox-mikrotik-configuracion.png` |
@@ -204,8 +204,9 @@ DC01 alojará AD DS y DNS (y, más adelante, los recursos SMB). Con solo dos ser
 - El direccionamiento es estático y coherente: servidor, cliente y puerta de enlace comparten la red 192.168.34.0/24.
 - La puerta de enlace 192.168.34.3 es la MikroTik, que une la red interna con la del anfitrión.
 - El cliente usa servidores DNS públicos. Con esa configuración no podrá localizar el dominio: deberá apuntar a 192.168.34.21 antes de unirse.
-- La configuración de VirtualBox muestra dos adaptadores en el servidor, mientras que `ipconfig` solo lista un adaptador de Ethernet con la dirección 192.168.34.21. Por eso, el estado de la interfaz NAT dentro de Windows se comprobará antes de la promoción (apartado 2.7).
-- El nombre del servidor es el generado por Windows. Se renombrará a `DC01` **antes** de instalar AD DS, porque renombrar un controlador de dominio ya promocionado es más delicado.
+- El servidor está en el estado de partida que exige la Entrega 2: sin dominio, con nombre definitivo (`DC01`) y con IP fija. Se ha dado nombre al servidor **antes** de instalar AD DS porque renombrar un controlador de dominio ya promocionado es más delicado.
+- Windows ve un único adaptador de red, el de la red interna; no hay interfaz NAT que pueda provocar problemas de controlador con varias interfaces (apartado 2.7).
+- El DNS 1.1.1.1 es temporal: cuando se instale el rol DNS, el servidor pasará a apuntarse a sí mismo (apartado 2.6).
 
 ### 3.2 Decisiones de diseño
 
@@ -218,29 +219,37 @@ DC01 alojará AD DS y DNS (y, más adelante, los recursos SMB). Con solo dos ser
 | Direccionamiento | Se conserva 192.168.34.0/24; DC02 en .22; clientes compatibles en .101 y .102 |
 | DNS de clientes | Únicamente los controladores del dominio |
 | DHCP | No se implanta |
-| DC01 | Una sola interfaz activa; renombrar a `DC01` antes de promocionar; 4 GB de RAM |
+| DC01 | Una sola interfaz; nombre `DC01` ya aplicado antes de promocionar; 4 GB de RAM |
 
 ### 3.3 Configuración aplicada
 
-**Ninguna.** Este documento es un diseño. La renombración de DC01, el ajuste de memoria, la desactivación de la interfaz NAT, el cambio del DNS del cliente y la creación de OU, grupos y usuarios se realizarán en la Entrega 2 y se documentarán allí, con su punto de retorno (tarea 7).
+**Preparación del servidor (ejecutada el 2026-11-30):** se creó una VM nueva de Windows Server 2025 Standard Evaluation con Desktop Experience, 4 GB de RAM y un único adaptador en la red interna `asir_lab`; se le asignó el nombre `DC01` y la IP fija 192.168.34.21/24 con puerta de enlace 192.168.34.3 y DNS 1.1.1.1; y se creó la instantánea `limpio-sin-AD`. En PowerShell, como administrador, equivale a:
+
+```powershell
+New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 192.168.34.21 -PrefixLength 24 -DefaultGateway 192.168.34.3
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 1.1.1.1
+Rename-Computer -NewName DC01 -Restart
+```
+
+**Retorno:** volver a la instantánea `limpio-sin-AD` desde *Máquina → Instantáneas* en VirtualBox. Queda para la Entrega 2 el resto: el cambio del DNS del cliente y la creación de OU, grupos y usuarios, cada uno con su punto de retorno (tarea 7).
 
 ---
 
 ## 4. Pruebas positivas, negativas e incidencias
 
-Esta tarea es de diseño y no modifica el sistema. Se han realizado únicamente las lecturas del apartado 3.1.
+Esta tarea es de diseño. Las comprobaciones del apartado 3.1 son de solo lectura; el único cambio sobre el sistema es la preparación del servidor limpio del apartado 3.3.
 
 **Observaciones relevantes para la implantación:**
 - El DNS público del cliente es una configuración incompatible con el dominio. La comprobación práctica (resolución de nombres y comunicación entre cliente y servidor) se realiza en la tarea 6.
 - El resultado esperado de la unión del cliente Home sigue siendo negativo (tarea 3).
 
-**Incidencias:** ninguna.
+**Incidencias:** se partía de una VM de la actividad anterior que ya contenía un dominio `asirlab.lan` con su controlador. Para ejecutar la Entrega 2 desde cero, tal como plantea el enunciado, se sustituyó por una VM nueva; la antigua se conserva apagada.
 
 ---
 
 ## 5. Procedimiento de retorno, riesgos y limitaciones pendientes
 
-**Retorno:** no procede, al no haber cambios. Antes de cualquier cambio de la Entrega 2 se preparará una copia y un punto de retorno (tarea 7).
+**Retorno:** instantánea `limpio-sin-AD` (apartado 3.3). Antes de cada cambio de la Entrega 2 se preparará además una copia y un punto de retorno específicos (tarea 7).
 
 **Riesgos del diseño:**
 - **Nombre del dominio:** `asirlab.lan` no sigue la práctica recomendada (subdominio registrado) y es difícil de cambiar tras la promoción. Se acepta al ser un laboratorio aislado.

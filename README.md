@@ -17,7 +17,7 @@ Proyecto individual de ASIX (CIP FP Batoi · Alcoi). Transformar el Windows Serv
 
 | Máquina | Rol | Nombre | IP | Notas |
 |---|---|---|---|---|
-| VM1 | Windows Server 2025 Standard Evaluation, Desktop Experience (DC01) | WIN-HJM7O5FK7JF (se renombra a DC01 antes de promocionar) | 192.168.34.21 | Direccionamiento heredado de «Naix un sistema». La evaluación expira el 15/05/2027. Ver `docs/01-disseny-domini.md`. |
+| VM1 | Windows Server 2025 Standard Evaluation, Desktop Experience (DC01) | DC01 (VM nueva, sin dominio; instantánea `limpio-sin-AD`) | 192.168.34.21 | Direccionamiento heredado de «Naix un sistema». La evaluación expira el 15/05/2027. Ver `docs/01-disseny-domini.md`. |
 | VM2 | Windows Server 2025 (DC02) | DC02 | 192.168.34.22 | Se crea en la entrega 3 |
 | VM3 | Windows 11 Home 23H2 (cliente actual, no unible al dominio) | DESKTOP-0QFI0TG | 192.168.34.100 | Se conserva como equipo no unible (prueba negativa y acceso SMB con credenciales). Ver `docs/01-clientes-windows-11.md`. |
 | VM4 | Windows 11 compatible (Pro, Enterprise o Education) | PC-COM-01 y PC-ADM-01 (previstos) | 192.168.34.101 y .102 (previstas) | La entrega 2 exige al menos dos clientes compatibles; se prevé una VM con Windows 11 Enterprise de evaluación y su clon |

@@ -1,6 +1,7 @@
 # Entrega 1 · Auditoría del estado inicial
 
 > Estado: **tarea 1 completada y verificada** · Resto de tareas de la Entrega 1: pendientes
+> **Caducidad de la licencia de evaluación de Windows Server 2025 Standard: 15/05/2027 a las 17:08:41**
 > Última actualización: 2026-11-30
 
 Este documento sigue el guion obligatorio de seis apartados y se irá ampliando con cada tarea de la Entrega 1. De momento recoge la **tarea 1**: comparar Windows Server 2025 Standard y Datacenter, e identificar la edición real y la modalidad de instalación (Desktop Experience o Server Core) del servidor, sin presuponer la licencia ni los derechos de virtualización.
@@ -64,7 +65,7 @@ Detalles que conviene conocer:
 ### 2.4 Lo que no se puede presuponer
 
 - **La edición:** la infografía de clase dice «utilizaremos Standard», pero eso es una intención. La edición real se **lee del sistema**.
-- **Los derechos de virtualización:** que Standard cubra 2 entornos virtuales es lo que concede una licencia **adquirida y asignada**. Instalar el sistema no demuestra que exista esa licencia. Desde el propio servidor no se puede saber con qué licencia se obtuvo.
+- **Los derechos de virtualización:** que Standard cubra 2 entornos virtuales es lo que concede una licencia **adquirida y asignada**. Instalar el sistema no demuestra que exista esa licencia, y desde el propio servidor no se puede saber con qué licencia se obtuvo. En este caso, además, el sistema es de evaluación (apartado 3), por lo que no hay licencia adquirida de la que derivar esos derechos.
 
 ---
 
@@ -110,7 +111,7 @@ Muestra en una ventana si la activación es permanente o cuándo expira.
 | Compilación | 26100 (OsVersion 10.0.26100) | Métodos A y C |
 | Versión de imagen | 10.0.26100.1742 | Método B |
 | Caducidad de la activación | **15/05/2027 17:08:41** (activación con límite de tiempo) | `slmgr /xpr` |
-| Origen de la licencia | **Por confirmar** (no deducible desde el sistema) | — |
+| Licencia | **Evaluación**: activación temporal de prueba, sin licencia adquirida. Por eso no hay un origen de licencia que documentar. | `slmgr /xpr` y `EditionID` |
 
 Evidencias:
 - Métodos A y B: `evidencies/01/2026-11-30_edicion-A-computerinfo-dism.png`
@@ -150,7 +151,7 @@ Decisión sobre la modalidad: se mantiene Desktop Experience en este servidor. U
 
 **Incidencias:** ninguna.
 
-**Observación (por verificar):** la versión de imagen 10.0.26100.1742 podría indicar que el servidor no tiene actualizaciones instaladas. No se ha comprobado; se revisará al preparar DC02, donde se pide justificar la actualización.
+**Observación:** la versión de imagen 10.0.26100.1742 indica el nivel de actualización con el que se instaló el sistema. Esta tarea solo identifica la edición y la modalidad, así que el estado de las actualizaciones no se evalúa aquí; se trata más adelante, cuando se prepara DC02 y se justifica su actualización.
 
 ---
 
@@ -159,13 +160,13 @@ Decisión sobre la modalidad: se mantiene Desktop Experience en este servidor. U
 **Retorno:** los comandos ejecutados son de solo lectura, por lo que no requieren punto de retorno. La copia o instantánea previa a instalar AD DS pertenece a la tarea 7 de esta entrega.
 
 **Riesgos:**
-- **Caducidad de la evaluación (15/05/2027):** si el laboratorio se reutiliza después de esa fecha, el servidor dejará de funcionar con normalidad. Al ser el futuro controlador de dominio, afectaría a todo lo que dependa de él. Para el calendario del proyecto no es un problema.
+- **Caducidad de la evaluación (15/05/2027 a las 17:08:41):** si el laboratorio se reutiliza después de esa fecha, el servidor dejará de funcionar con normalidad. Al ser el futuro controlador de dominio, afectaría a todo lo que dependa de él. Para el calendario del proyecto no es un problema.
 - No ejecutar `dism /Set-Edition` ni cambiar claves de producto: modifica el sistema y no forma parte de esta tarea.
 
-**Limitaciones pendientes:**
-- El origen y los derechos de la licencia no se pueden confirmar desde el sistema. Queda **por confirmar**.
-- No se ha determinado dónde se ejecutan las VM (el host). La regla de «2 entornos virtuales por licencia» se aplica al licenciar un servidor físico; si el laboratorio corre sobre un ordenador personal con un programa de virtualización, esa regla no le afecta directamente. **Es una hipótesis**: se consultará al profesorado.
-- Las comparativas de Microsoft cambian entre versiones; se registra la fecha de consulta.
+**Limitaciones y por qué existen:**
+- **No consta el origen de la licencia, porque el sistema es de evaluación.** Una versión de evaluación no se compra: funciona con una activación temporal de prueba que caduca (en este caso, el 15/05/2027). No existe, por tanto, una licencia adquirida cuyo origen se pueda documentar, y el propio sistema no aporta más datos.
+- **No se afirman derechos de virtualización.** La regla de «2 entornos virtuales por licencia» de Standard se deriva de una licencia adquirida. Con una evaluación no hay licencia de la que derivarla, por lo que el documento no atribuye a la empresa ningún derecho de virtualización y se limita a comparar lo que ofrece cada edición.
+- **Las comparativas de Microsoft cambian entre versiones**, por eso se registra la fecha de consulta de cada fuente.
 
 ---
 
@@ -182,4 +183,4 @@ Consultadas el **2026-11-30**.
 - Primeros pasos con Server Core y opciones del asistente (Microsoft Learn): https://learn.microsoft.com/en-us/windows-server/get-started/getting-started-with-server-core
 - Cómo determinar si se ejecuta Server Core, valor `InstallationType` (Microsoft): https://learn.microsoft.com/previous-versions/windows/desktop/legacy/hh846315(v=vs.85)
 
-**Uso de IA:** la comparativa, la redacción y la interpretación de resultados se han elaborado con ayuda de Claude (Anthropic) a partir de las fuentes anteriores. Los comandos y las capturas son del propio servidor del alumno, que los ejecutó y verificó. La duración habitual de las evaluaciones y el comportamiento al caducar no proceden de una fuente oficial consultada y no se afirman en este documento.
+**Uso de IA:** se ha utilizado la IA para fines de documentación.

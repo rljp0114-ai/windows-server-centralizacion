@@ -1,7 +1,7 @@
 # Entrega 1 · Auditoría del estado inicial
 
 > Estado: **tarea 1 completada y verificada** · Resto de tareas de la Entrega 1: pendientes
-> **Caducidad de la licencia de evaluación de Windows Server 2025 Standard: 15/05/2027 a las 17:08:41**
+> **Caducidad de la licencia de evaluación de Windows Server 2025 Standard: 29/05/2027 a las 14:37:58**
 > Última actualización: 2026-11-30
 
 Este documento sigue el guion obligatorio de seis apartados y se irá ampliando con cada tarea de la Entrega 1. De momento recoge la **tarea 1**: comparar Windows Server 2025 Standard y Datacenter, e identificar la edición real y la modalidad de instalación (Desktop Experience o Server Core) del servidor, sin presuponer la licencia ni los derechos de virtualización.
@@ -110,7 +110,7 @@ Muestra en una ventana si la activación es permanente o cuándo expira.
 | Versión | 24H2 | Método C |
 | Compilación | 26100 (OsVersion 10.0.26100) | Métodos A y C |
 | Versión de imagen | 10.0.26100.1742 | Método B |
-| Caducidad de la activación | **15/05/2027 17:08:41** (activación con límite de tiempo) | `slmgr /xpr` |
+| Caducidad de la activación | **29/05/2027 14:37:58** (activación con límite de tiempo) | `slmgr /xpr` |
 | Licencia | **Evaluación**: activación temporal de prueba, sin licencia adquirida. Por eso no hay un origen de licencia que documentar. | `slmgr /xpr` y `EditionID` |
 
 Evidencias:
@@ -122,11 +122,13 @@ Evidencias:
 ![Método C](../evidencies/01/2026-11-30_edicion-C-registro.png)
 ![Caducidad](../evidencies/01/2026-11-30_caducidad-slmgr-xpr.png)
 
+**Nota sobre las evidencias:** el 2026-11-30 el servidor se sustituyó por una máquina virtual nueva de la misma edición (apartado 4 del diseño, `docs/01-disseny-domini.md`). La caducidad se volvió a leer en la máquina nueva y su captura sustituye a la anterior. Las capturas de los métodos A, B y C proceden de la máquina anterior, que era de la misma edición; la lectura de la edición se repitió en la máquina nueva con `Get-ComputerInfo` (`ServerStandardEval`, `Server`, 24H2; se ha ocultado el identificador de producto): `evidencies/01/2026-11-30_dc01-limpio-edicion-computerinfo.png`.
+
 ### 3.3 Interpretación
 
 - `ServerStandardEval` se lee en tres partes: `Server` + `Standard` + `Eval`. El sufijo indica una **versión de evaluación**: prueba gratuita con fecha límite, no una licencia comprada.
 - `InstallationType: Server` indica **Desktop Experience**. Si fuera Core, el valor sería `Server Core`.
-- A fecha 2026-11-30 quedan unos **166 días** hasta la caducidad (cálculo propio a partir de la fecha mostrada por `slmgr`).
+- A fecha 2026-11-30 quedan unos **180 días** hasta la caducidad (cálculo propio a partir de la fecha mostrada por `slmgr`).
 
 ### 3.4 Decisión
 
@@ -146,7 +148,7 @@ Decisión sobre la modalidad: se mantiene Desktop Experience en este servidor. U
 | Los métodos A, B y C coinciden en la edición | Positiva | Mismo valor | **Correcto**: `ServerStandardEval` en los tres |
 | `InstallationType` coincide en los métodos A y C | Positiva | Mismo valor | **Correcto**: `Server` en ambos |
 | Coherencia con lo observado en pantalla (escritorio y Server Manager visibles) | Positiva | Desktop Experience | **Correcto** (se aprecia el entorno gráfico en las capturas) |
-| La activación tiene fecha de caducidad | Negativa / riesgo | Fecha registrada | **Detectado**: expira el 15/05/2027 17:08:41 |
+| La activación tiene fecha de caducidad | Negativa / riesgo | Fecha registrada | **Detectado**: expira el 29/05/2027 14:37:58 |
 | El sistema no se modifica durante la prueba | Control | Sin cambios | **Correcto**: solo comandos de lectura |
 
 **Incidencias:** ninguna.
@@ -160,11 +162,11 @@ Decisión sobre la modalidad: se mantiene Desktop Experience en este servidor. U
 **Retorno:** los comandos ejecutados son de solo lectura, por lo que no requieren punto de retorno. La copia o instantánea previa a instalar AD DS pertenece a la tarea 7 de esta entrega.
 
 **Riesgos:**
-- **Caducidad de la evaluación (15/05/2027 a las 17:08:41):** si el laboratorio se reutiliza después de esa fecha, el servidor dejará de funcionar con normalidad. Al ser el futuro controlador de dominio, afectaría a todo lo que dependa de él. Para el calendario del proyecto no es un problema.
+- **Caducidad de la evaluación (29/05/2027 a las 14:37:58):** si el laboratorio se reutiliza después de esa fecha, el servidor dejará de funcionar con normalidad. Al ser el futuro controlador de dominio, afectaría a todo lo que dependa de él. Para el calendario del proyecto no es un problema.
 - No ejecutar `dism /Set-Edition` ni cambiar claves de producto: modifica el sistema y no forma parte de esta tarea.
 
 **Limitaciones y por qué existen:**
-- **No consta el origen de la licencia, porque el sistema es de evaluación.** Una versión de evaluación no se compra: funciona con una activación temporal de prueba que caduca (en este caso, el 15/05/2027). No existe, por tanto, una licencia adquirida cuyo origen se pueda documentar, y el propio sistema no aporta más datos.
+- **No consta el origen de la licencia, porque el sistema es de evaluación.** Una versión de evaluación no se compra: funciona con una activación temporal de prueba que caduca (en este caso, el 29/05/2027). No existe, por tanto, una licencia adquirida cuyo origen se pueda documentar, y el propio sistema no aporta más datos.
 - **No se afirman derechos de virtualización.** La regla de «2 entornos virtuales por licencia» de Standard se deriva de una licencia adquirida. Con una evaluación no hay licencia de la que derivarla, por lo que el documento no atribuye a la empresa ningún derecho de virtualización y se limita a comparar lo que ofrece cada edición.
 - **Las comparativas de Microsoft cambian entre versiones**, por eso se registra la fecha de consulta de cada fuente.
 

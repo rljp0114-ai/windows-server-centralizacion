@@ -115,13 +115,26 @@ Get-ComputerInfo | Select-Object WindowsProductName, WindowsEditionId
 
 Un valor como `Windows 11 Pro` o `Enterprise` indica que el equipo puede unirse; `Windows 11 Home` indica que no. Esta comprobación se aplicará a los clientes de prueba al conectarlos (tarea 6 y entrega 2).
 
+**Estado del cliente actual:** el único cliente Windows 11 del laboratorio es Home (ver apartado 4), por lo que no puede unirse al dominio.
+
 ---
 
 ## 4. Pruebas positivas, negativas e incidencias
 
-Esta tarea no modifica el sistema, por lo que no genera pruebas técnicas. La prueba positiva (unión de dos clientes Windows 11 compatibles) y la verificación del inicio de sesión con usuarios de grupos distintos se realizan en la entrega 2.
+Esta tarea no modifica el sistema. Se ha comprobado el estado real del cliente Windows 11 que existe actualmente en el laboratorio (solo lectura, ejecutado el 2026-11-30).
 
-**Incidencias:** ninguna.
+| Prueba | Resultado | Evidencia |
+|---|---|---|
+| Edición del cliente (Configuración > Sistema > Información) | Windows 11 **Home**, versión 23H2, compilación 22631.2861, instalado el 16/11/2026 | `evidencies/01/2026-11-30_cliente-win11-home-edicion.png` |
+| Configuración > Cuentas > Acceso a trabajo o escuela | La pantalla ofrece agregar una cuenta de trabajo o escuela mediante «Conectar», sin una opción visible de unión a un dominio local | `evidencies/01/2026-11-30_cliente-win11-home-acceso-trabajo-escuela.png` |
+
+**Interpretación.** El cliente actual del laboratorio es Home y, según el apartado 2.3, no puede unirse al dominio AD DS. La segunda captura muestra la pantalla principal de «Acceso a trabajo o escuela»; no se ha capturado el cuadro que se abre tras pulsar «Conectar», de modo que la ausencia de la opción de dominio se apoya en la edición y en la documentación citada, no en esa pantalla. En la primera captura se ha recortado la parte superior (identificador de producto) por no aportar información a la prueba.
+
+**Consecuencia para el laboratorio.** La Entrega 2 exige unir al menos dos equipos Windows 11 compatibles. Este cliente Home se conserva como equipo no unible para demostrar la alternativa B (acceso SMB con credenciales de dominio). Para la unión se necesitan clientes con una edición compatible: Microsoft ofrece una versión de evaluación de Windows 11 Enterprise de 90 días (apartado 6). Su caducidad es un límite de la evaluación, no un defecto de la configuración.
+
+La prueba positiva (unión de dos clientes compatibles) y la verificación del inicio de sesión con usuarios de grupos distintos se realizan en la entrega 2.
+
+**Incidencias:** el cliente disponible no es compatible con la unión a dominio (ver interpretación).
 
 ---
 
@@ -155,6 +168,7 @@ Consultadas el **2026-11-30**.
 - Requisitos previos de la unión a dominio (Microsoft Tech Community, blog Ask the Directory Services Team): https://techcommunity.microsoft.com/blog/askds/-/4405860
 - Conexión con credenciales distintas a un recurso de red (Microsoft Learn): https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/cannot-connect-to-network-share
 - Windows LAPS (Microsoft Learn): https://learn.microsoft.com/en-au/windows-server/identity/laps/laps
+- Windows 11 Enterprise, evaluación de 90 días (Microsoft Evaluation Center): https://www.microsoft.com/en-us/evalcenter/evaluate-windows-11-enterprise
 
 **Fuentes complementarias no oficiales:**
 - Comparativa de Windows 11 Home y Pro (Windows Central): https://www.windowscentral.com/microsoft/windows-help/windows-11-home-vs-pro-i-use-pro-but-heres-why-most-people-shouldnt-pay-extra

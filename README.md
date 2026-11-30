@@ -8,7 +8,7 @@ Proyecto individual de ASIX (CIP FP Batoi · Alcoi). Transformar el Windows Serv
 
 | Entrega | Reto | Estado |
 |---|---|---|
-| 1 | Auditoría y diseño | En curso: tareas 1 (edición y modalidad del servidor), 2 (funciones de los servicios) y 3 (ediciones de Windows 11 y unión a dominio) completadas |
+| 1 | Auditoría y diseño | En curso: tareas 1 (edición y modalidad del servidor), 2 (funciones de los servicios), 3 (ediciones de Windows 11 y unión a dominio) y 4 (integración de Linux y macOS) completadas |
 | 2 | Dominio y autenticación | Pendiente |
 | 3 | Redundancia y administración (DC02, GPO, SMB, LAPS) | Pendiente |
 | 4 | Seguridad y recuperación | Pendiente |
@@ -19,8 +19,8 @@ Proyecto individual de ASIX (CIP FP Batoi · Alcoi). Transformar el Windows Serv
 |---|---|---|---|---|
 | VM1 | Windows Server 2025 Standard Evaluation, Desktop Experience (DC01) | _pendiente_ | _pendiente_ | Direccionamiento heredado de «Naix un sistema». La evaluación expira el 15/05/2027. |
 | VM2 | Windows Server 2025 (DC02) | _pendiente_ | _pendiente_ | Se crea en la entrega 3 |
-| VM3 | Windows 11 (cliente 1) | _pendiente_ | _pendiente_ | |
-| VM4 | Windows 11 (cliente 2) | _pendiente_ | _pendiente_ | Se necesitan al menos dos clientes para la entrega 2 |
+| VM3 | Windows 11 Home 23H2 (cliente actual, no unible al dominio) | Windows-Cliente | _pendiente_ | Se conserva como equipo no unible (prueba negativa y acceso SMB con credenciales). Ver `docs/01-clientes-windows-11.md`. |
+| VM4 | Windows 11 compatible (Pro, Enterprise o Education) | _pendiente_ | _pendiente_ | La entrega 2 exige al menos dos clientes compatibles; se prevé una VM con Windows 11 Enterprise de evaluación y su clon |
 
 ## Estructura
 

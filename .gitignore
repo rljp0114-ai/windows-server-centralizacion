@@ -1,0 +1,36 @@
+# Secrets i dades sensibles: MAI al repositori
+*.key
+*.pem
+*.pfx
+*.p12
+*.cer
+*.kdbx
+*.env
+secrets*
+*password*
+*contrasen*
+*token*
+
+# Exports sensibles del directori
+*.ldf
+*.dit
+*.csv.real
+ntds*
+SYSTEM
+SAM
+SECURITY
+
+# Imatges de disc i còpies de VM (massa grans)
+*.vhd
+*.vhdx
+*.vmdk
+*.iso
+*.ova
+*.bak
+*.wbcat
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.tmp
+~$*

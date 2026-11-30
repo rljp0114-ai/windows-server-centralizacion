@@ -145,7 +145,7 @@ El laboratorio ya utiliza la red **192.168.34.0/24**, con la puerta de enlace en
 
 ### 2.7 Un controlador de dominio con una sola interfaz de red
 
-Un controlador con varias interfaces ("multihomed") puede registrar en el DNS direcciones que no corresponden a la red del dominio, y Microsoft documenta problemas de comunicación y de resolución por esa causa. **Decisión:** DC01 usa **una sola interfaz**, la de la red interna `asir_lab` (192.168.34.21), y sale a internet por la puerta de enlace 192.168.34.3. Windows ve un único adaptador (apartado 3.1) y no se añadirá ninguno más.
+Un controlador con varias interfaces ("multihomed") puede registrar en el DNS direcciones que no corresponden a la red del dominio, y Microsoft documenta problemas de comunicación y de resolución por esa causa. **Decisión:** DC01 usa **una sola interfaz**, la de la red interna `asir_lab` (192.168.34.21), y sale a internet por la puerta de enlace 192.168.34.3. La VM tiene un único adaptador, en la red interna `asir_lab` (apartado 3.1), y no se añadirá ninguno más.
 
 ### 2.8 Roles de cada VM y recursos
 
@@ -158,7 +158,7 @@ Un controlador con varias interfaces ("multihomed") puede registrar en el DNS di
 | VM | Rol | RAM actual | RAM propuesta | vCPU | Disco |
 |---|---|---|---|---|---|
 | MikroTik | Puerta de enlace y salida a internet | 256 MB | 256 MB | no indicado en la captura | 2 GB |
-| DC01 | Primer controlador, AD DS y DNS (Entrega 2) | 4096 MB | 4096 MB | 2 | 50 GB (propuesto) |
+| DC01 | Primer controlador, AD DS y DNS (Entrega 2) | 4096 MB | 4096 MB | 2 | 40 GB |
 | Cliente Windows 11 Home | Equipo no unible (prueba negativa y acceso SMB con credenciales) | 3072 MB | 3072 MB | 2 | 80 GB |
 | Clientes Windows 11 compatibles (2) | Unión al dominio y pruebas de inicio de sesión | — | **4096 MB** | 2 | 64 GB o más |
 | DC02 | Segundo controlador (Entrega 3) | — | 4096 MB con escritorio; 2048 MB si es Server Core | 2 | 40 a 60 GB |
@@ -195,7 +195,8 @@ DC01 alojará AD DS y DNS (y, más adelante, los recursos SMB). Con solo dos ser
 | Nombre y pertenencia | Nombre `DC01`; grupo de trabajo `WORKGROUP`; `CsPartOfDomain` falso y rol `StandaloneServer`: **el servidor no pertenece a ningún dominio** | `evidencies/01/2026-11-30_dc01-limpio-identidad.png` |
 | Hardware de la VM | 4 294 496 256 bytes de memoria física (4 GB); 2 procesadores lógicos; un único adaptador de red (`Ethernet`) | `evidencies/01/2026-11-30_dc01-limpio-memoria-cpu.png` |
 | Red del servidor | 192.168.34.21/24, puerta de enlace 192.168.34.3, DHCP desactivado, sufijo DNS principal vacío, DNS 1.1.1.1 (valor temporal) | `evidencies/01/2026-11-30_ipconfig-dc01.png` |
-| Punto de retorno | La ventana de VirtualBox muestra la instantánea `limpio-sin-AD` | idem (título de la ventana) |
+| VM en VirtualBox | 4096 MB; 2 procesadores; disco SATA de 40 GB; **un único adaptador** (Intel PRO/1000 MT) en la red interna `asir_lab`; unidad óptica con `VBoxGuestAdditions.iso`; sin carpetas compartidas | `evidencies/01/2026-11-30_vbox-dc01-limpio-configuracion.png` |
+| Puntos de retorno | Dos instantáneas: `limpio-sin-AD` (30/11/26 14:43) y `limpio-sin-AD-configurado-primera-tasca` (15:06, derivada de la anterior); y una copia exportada de 7,5 GB (`.ova`) | `evidencies/01/2026-11-30_vbox-dc01-limpio-instantaneas.png` y `evidencies/01/2026-11-30_dc01-copia-ova.png` |
 | Cliente | Windows 11 Home 23H2; nombre `DESKTOP-0QFI0TG`; 192.168.34.100/24; puerta 192.168.34.3; DHCP desactivado; **DNS 8.8.8.8 y 1.1.1.1** | `evidencies/01/2026-11-30_ipconfig-cliente.png` |
 | VM del cliente | 3072 MB, 2 procesadores, TPM 2.0, EFI, disco de 80 GB; solo adaptador en la red interna `asir_lab` | `evidencies/01/2026-11-30_vbox-cliente-configuracion.png` |
 | MikroTik | 256 MB; adaptador 1 en modo puente con la interfaz del anfitrión; adaptador 2 en la red interna `asir_lab` | `evidencies/01/2026-11-30_vbox-mikrotik-configuracion.png` |
@@ -205,7 +206,7 @@ DC01 alojará AD DS y DNS (y, más adelante, los recursos SMB). Con solo dos ser
 - La puerta de enlace 192.168.34.3 es la MikroTik, que une la red interna con la del anfitrión.
 - El cliente usa servidores DNS públicos. Con esa configuración no podrá localizar el dominio: deberá apuntar a 192.168.34.21 antes de unirse.
 - El servidor está en el estado de partida que exige la Entrega 2: sin dominio, con nombre definitivo (`DC01`) y con IP fija. Se ha dado nombre al servidor **antes** de instalar AD DS porque renombrar un controlador de dominio ya promocionado es más delicado.
-- Windows ve un único adaptador de red, el de la red interna; no hay interfaz NAT que pueda provocar problemas de controlador con varias interfaces (apartado 2.7).
+- La VM tiene un único adaptador, el de la red interna `asir_lab`, y Windows ve uno solo; no hay interfaz NAT que pueda provocar problemas de controlador con varias interfaces (apartado 2.7).
 - El DNS 1.1.1.1 es temporal: cuando se instale el rol DNS, el servidor pasará a apuntarse a sí mismo (apartado 2.6).
 
 ### 3.2 Decisiones de diseño
@@ -223,7 +224,7 @@ DC01 alojará AD DS y DNS (y, más adelante, los recursos SMB). Con solo dos ser
 
 ### 3.3 Configuración aplicada
 
-**Preparación del servidor (ejecutada el 2026-11-30):** se creó una VM nueva de Windows Server 2025 Standard Evaluation con Desktop Experience, 4 GB de RAM y conexión a la red interna `asir_lab`; se le asignó el nombre `DC01` y la IP fija 192.168.34.21/24 con puerta de enlace 192.168.34.3 y DNS 1.1.1.1; y se creó la instantánea `limpio-sin-AD`. En PowerShell, como administrador, equivale a:
+**Preparación del servidor (ejecutada el 2026-11-30):** se creó una VM nueva de Windows Server 2025 Standard Evaluation con Desktop Experience, 4 GB de RAM y conexión a la red interna `asir_lab`; se le asignó el nombre `DC01` y la IP fija 192.168.34.21/24 con puerta de enlace 192.168.34.3 y DNS 1.1.1.1; y se crearon las instantáneas y la copia del apartado 3.1 (tarea 7: `docs/01-punto-de-retorno.md`). En PowerShell, como administrador, equivale a:
 
 ```powershell
 New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 192.168.34.21 -PrefixLength 24 -DefaultGateway 192.168.34.3
@@ -231,7 +232,7 @@ Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 1.1.1.1
 Rename-Computer -NewName DC01 -Restart
 ```
 
-**Retorno:** volver a la instantánea `limpio-sin-AD` desde *Máquina → Instantáneas* en VirtualBox. Queda para la Entrega 2 el resto: el cambio del DNS del cliente y la creación de OU, grupos y usuarios, cada uno con su punto de retorno (tarea 7).
+**Retorno:** volver a una de las instantáneas del apartado 3.1 o importar la copia `.ova`; el procedimiento completo está en `docs/01-punto-de-retorno.md`. Queda para la Entrega 2 el resto: el cambio del DNS del cliente y la creación de OU, grupos y usuarios, cada uno con su punto de retorno (tarea 7).
 
 ---
 

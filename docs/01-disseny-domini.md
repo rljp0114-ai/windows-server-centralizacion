@@ -1,7 +1,7 @@
 # Entrega 1 · Diseño del dominio
 
 > Estado: **tarea 5 completada (diseño)** · Última actualización: 2026-11-30
-> El dominio `asirlab.lan` y su primer controlador **ya existen** en el laboratorio (apartado 3.1). Este diseño define cómo se organiza y se amplía; no se ha aplicado ningún cambio. Lo que sí se ha ejecutado es la lectura del estado inicial.
+> El diseño no se ha aplicado todavía: la implantación corresponde a la Entrega 2. Lo que sí se ha ejecutado es la lectura del estado inicial del laboratorio (apartado 3.1).
 
 Este documento corresponde a la **tarea 5** de la Entrega 1: diseñar el dominio, el nombre DNS, las OU, los grupos, los equipos, los roles de cada VM y los recursos necesarios, manteniendo los cinco departamentos de la empresa y el direccionamiento ya asignado. Sigue el guion obligatorio de seis apartados.
 
@@ -11,7 +11,7 @@ Este documento corresponde a la **tarea 5** de la Entrega 1: diseñar el dominio
 
 La empresa tiene una única sede en Alcoi y cinco departamentos: Dirección, Administración, Comercial, Producción y SAT. El encargo es construir un sistema local que centralice identidades, equipos y recursos, y que pueda crecer sin rehacerse.
 
-**Resultado esperado:** un diseño completo y justificado que permita organizar el dominio ya existente en la Entrega 2 y ampliarlo (segundo controlador, GPO, recursos compartidos, LAPS) en la Entrega 3 sin cambiar nombres ni direccionamiento. El diseño debe:
+**Resultado esperado:** un diseño completo y justificado que permita implantar el dominio en la Entrega 2 y ampliarlo (segundo controlador, GPO, recursos compartidos, LAPS) en la Entrega 3 sin cambiar nombres ni direccionamiento. El diseño debe:
 
 1. respetar el direccionamiento ya existente (red 192.168.34.0/24);
 2. reflejar la estructura de la empresa en el directorio;
@@ -24,7 +24,7 @@ La empresa tiene una única sede en Alcoi y cinco departamentos: Dirección, Adm
 
 ### 2.1 Nombre del dominio
 
-El nombre DNS del dominio es la base de todo el directorio: los equipos, los registros SRV que usan los clientes para localizar un controlador y los nombres de usuario derivan de él. Microsoft señala que, una vez asignado, **resulta difícil cambiarlo**, por lo que conviene decidirlo antes de promocionar el primer controlador. En este laboratorio esa decisión ya está tomada: el dominio existe con el nombre `asirlab.lan`.
+El nombre DNS del dominio es la base de todo el directorio: los equipos, los registros SRV que usan los clientes para localizar un controlador y los nombres de usuario derivan de él. Microsoft señala que, una vez asignado, **resulta difícil cambiarlo**, por lo que conviene decidirlo antes de promocionar el primer controlador.
 
 Las recomendaciones históricas de Microsoft que se han consultado son estas:
 
@@ -37,17 +37,17 @@ Las recomendaciones históricas de Microsoft que se han consultado son estas:
 | Subdominio de un dominio público propio | Es la práctica recomendada; permite certificados públicos y sincronización con servicios en la nube | La empresa del proyecto es ficticia y no posee ningún dominio registrado |
 | `.local` | Muy extendido | Desaconsejado: puede entrar en conflicto con mDNS, sobre todo con equipos Linux y macOS (que el proyecto estudia en la tarea 4) |
 | `.internal` | Sugerido por una guía antigua de Microsoft frente a `.local` | No coincide con el sufijo ya configurado en el servidor |
-| `asirlab.lan` | Es el **nombre del dominio ya existente** (apartado 3.1); es una red aislada | No es un subdominio registrado: no admite certificados públicos ni sincronización con Microsoft Entra |
+| `asirlab.lan` | Es el **sufijo DNS principal que el servidor ya tiene configurado** (apartado 3.1); es una red aislada | No es un subdominio registrado: no admite certificados públicos ni sincronización con Microsoft Entra |
 
-**Decisión:** se mantienen el nombre DNS **`asirlab.lan`** y el nombre NetBIOS **`ASIRLAB`**, que ya existen.
+**Decisión:** nombre DNS **`asirlab.lan`** y nombre NetBIOS **`ASIRLAB`**.
 
-Motivos: el dominio ya está creado con ese nombre y, según Microsoft, cambiarlo después de crearlo es difícil; además la red es aislada, no se pretende publicar servicios ni sincronizar con la nube y la empresa ficticia no dispone de un dominio registrado.
+Motivos: es el nombre que ya utiliza el laboratorio, la red es aislada, no se pretende publicar servicios ni sincronizar con la nube y la empresa ficticia no dispone de un dominio registrado. Como el dominio todavía no existe, cambiar este nombre antes de la promoción es una modificación sencilla; no lo será después.
 
 ### 2.2 Estructura: un bosque, un dominio, una sede
 
 - **Un bosque con un único dominio** (`asirlab.lan`). El enunciado indica que no se pretende simular otras sedes. Un único dominio simplifica la administración y es suficiente para el tamaño de la empresa.
 - **Un único sitio de AD** (el predeterminado), al existir una sola sede y una sola subred.
-- **Dos controladores de dominio**: DC01 (ya existente) y DC02 (Entrega 3). El nivel funcional del dominio es `Windows2025Domain`, de modo que DC02 deberá ser también Windows Server 2025, como indica el enunciado.
+- **Dos controladores de dominio**: DC01 (Entrega 2) y DC02 (Entrega 3).
 - **Sin DHCP.** El direccionamiento actual es estático y debe conservarse.
 
 ### 2.3 Estructura de OU
@@ -124,7 +124,7 @@ La matriz es una propuesta del diseño, pensada para que existan accesos permiti
 | Servidor | `DC` + número para controladores | `DC01`, `DC02` |
 | Grupo | `GG_` / `DL_` (apartado 2.4) | `GG_Comercial` |
 
-El nombre de un equipo no puede superar 15 caracteres (límite NetBIOS). **Excepción:** el primer controlador, que en la documentación se denomina DC01, conserva su nombre de equipo real, `WIN-HJM7O5FK7JF`, generado por Windows: al ser ya un controlador de dominio con los roles de maestro de operaciones, no se renombra (apartado 3.2). DC02 sí seguirá la convención. Los usuarios son **ficticios**. Para la Entrega 2 se prevén al menos dos usuarios por departamento, de modo que existan pruebas de inicio de sesión con usuarios de grupos distintos.
+El nombre de un equipo no puede superar 15 caracteres (límite NetBIOS). Los usuarios son **ficticios**. Para la Entrega 2 se prevén al menos dos usuarios por departamento, de modo que existan pruebas de inicio de sesión con usuarios de grupos distintos.
 
 ### 2.6 Direccionamiento y DNS
 
@@ -139,13 +139,13 @@ El laboratorio ya utiliza la red **192.168.34.0/24**, con la puerta de enlace en
 | Clientes Windows 11 compatibles | 192.168.34.101 y 192.168.34.102 | previstas (Entrega 2) |
 
 - **DNS de los clientes:** solo el servidor DNS del dominio (192.168.34.21; más adelante también 192.168.34.22). Los servidores DNS públicos no conocen el dominio ni los registros SRV, por lo que **no deben figurar en los clientes del dominio**.
-- **DNS del propio DC01:** como primer controlador y servidor DNS, se apunta a sí mismo (así está configurado: 127.0.0.1 y ::1). Microsoft publica recomendaciones sobre la configuración DNS de los controladores que son también servidores DNS, que se aplicarán al incorporar DC02 en la Entrega 3.
+- **DNS del propio DC01:** como primer controlador y servidor DNS, se apunta a sí mismo. Microsoft publica recomendaciones sobre la configuración DNS de los controladores que son también servidores DNS, que se aplicarán al incorporar DC02 en la Entrega 3.
 - **Reenviadores:** DC01 resolverá los nombres de internet reenviando a servidores DNS públicos (1.1.1.1 y 8.8.8.8), que los clientes ya alcanzan a través de la puerta de enlace.
-- **Zonas:** la zona directa `asirlab.lan` y la zona `_msdcs.asirlab.lan` ya existen y están integradas en AD. De las zonas inversas solo existen las creadas automáticamente (0, 127 y 255); **no existe la zona inversa de la red del laboratorio**, por lo que se creará la zona `34.168.192.in-addr.arpa`.
+- **Zonas:** zona de búsqueda directa `asirlab.lan` integrada en AD y zona inversa `34.168.192.in-addr.arpa`.
 
 ### 2.7 Un controlador de dominio con una sola interfaz de red
 
-La VM del servidor tiene configuradas en VirtualBox **dos** interfaces: una NAT y otra en la red interna `asir_lab` (apartado 3.1). Un controlador con varias interfaces ("multihomed") puede registrar en el DNS direcciones que no corresponden a la red del dominio, y Microsoft documenta problemas de comunicación y de resolución por esa causa. **Decisión:** DC01 debe usar **una sola interfaz activa**, la de la red interna `asir_lab` (192.168.34.21), y salir a internet por la puerta de enlace 192.168.34.3. Como DC01 ya es controlador, esa interfaz se comprobará y se desactivará mediante un cambio controlado, con su punto de retorno (tarea 7).
+La VM del servidor tiene configuradas en VirtualBox **dos** interfaces: una NAT y otra en la red interna `asir_lab` (apartado 3.1). Un controlador con varias interfaces ("multihomed") puede registrar en el DNS direcciones que no corresponden a la red del dominio, y Microsoft documenta problemas de comunicación y de resolución por esa causa. **Decisión:** DC01 debe usar **una sola interfaz activa**, la de la red interna `asir_lab` (192.168.34.21), y salir a internet por la puerta de enlace 192.168.34.3. La interfaz NAT debe quedar desactivada antes de promocionar el servidor.
 
 ### 2.8 Roles de cada VM y recursos
 
@@ -158,13 +158,13 @@ La VM del servidor tiene configuradas en VirtualBox **dos** interfaces: una NAT 
 | VM | Rol | RAM actual | RAM propuesta | vCPU | Disco |
 |---|---|---|---|---|---|
 | MikroTik | Puerta de enlace y salida a internet | 256 MB | 256 MB | no indicado en la captura | 2 GB |
-| DC01 | Primer controlador de `asirlab.lan` (ya existente): AD DS y DNS | 2048 MB | **4096 MB** | 2 | 50 GB |
+| DC01 | Primer controlador, AD DS y DNS (Entrega 2) | 2048 MB | **4096 MB** | 2 | 50 GB |
 | Cliente Windows 11 Home | Equipo no unible (prueba negativa y acceso SMB con credenciales) | 3072 MB | 3072 MB | 2 | 80 GB |
 | Clientes Windows 11 compatibles (2) | Unión al dominio y pruebas de inicio de sesión | — | **4096 MB** | 2 | 64 GB o más |
 | DC02 | Segundo controlador (Entrega 3) | — | 4096 MB con escritorio; 2048 MB si es Server Core | 2 | 40 a 60 GB |
 
 **Ajustes respecto a la situación actual:**
-- **DC01 pasa de 2 GB a 4 GB**: es el mínimo del fabricante con escritorio, y con AD DS y DNS en ejecución el margen de 2 GB es insuficiente.
+- **DC01 pasa de 2 GB a 4 GB**: es el mínimo del fabricante con escritorio, y tras instalar AD DS y DNS el margen de 2 GB es insuficiente.
 - **Los clientes compatibles usan 4 GB**: el mínimo de Windows 11. El cliente Home actual funciona con 3 GB y no se modifica, ya que se usará poco.
 - **Disco adicional de DC01**: para los recursos compartidos (Entrega 3) y para las copias de seguridad (Entrega 4) conviene añadir discos virtuales aparte; una copia no debe residir en el mismo disco que lo que protege.
 
@@ -194,10 +194,6 @@ DC01 alojará AD DS y DNS (y, más adelante, los recursos SMB). Con solo dos ser
 | Servidor | Windows Server 2025 Standard Evaluation, Desktop Experience (tarea 1) | `evidencies/01/2026-11-30_edicion-A-computerinfo-dism.png` |
 | Nombre del servidor | `WIN-HJM7O5FK7JF` (nombre generado por Windows, sin renombrar) | `evidencies/01/2026-11-30_ipconfig-dc01.png` |
 | Sufijo DNS principal | `asirlab.lan` | idem |
-| Roles instalados | Servicios de dominio de Active Directory, Servidor DNS, servicios de archivos, consola de directivas de grupo, herramientas RSAT de AD y DNS, instalador de Windows Admin Center | `evidencies/01/2026-11-30_roles-instalados-dc01.png` |
-| Pertenencia al dominio | Dominio `asirlab.lan`, `PartOfDomain` verdadero, `DomainRole` 5 (controlador de dominio principal); servicios NTDS, DNS y Netlogon en ejecución | `evidencies/01/2026-11-30_dominio-rol-servicios.png` |
-| Dominio | Nombre `asirlab`, DNS `asirlab.lan`, NetBIOS `ASIRLAB`, bosque `asirlab.lan`, nivel funcional `Windows2025Domain`; un único controlador, que ejerce de maestro de infraestructura, emulador de PDC y maestro de RID | `evidencies/01/2026-11-30_dominio-get-addomain.png` (se ha ocultado el SID y el GUID del dominio) |
-| DNS | Zonas `asirlab.lan` y `_msdcs.asirlab.lan` (principales e integradas en AD) y las zonas inversas automáticas 0, 127 y 255; sin zona inversa de 192.168.34.0/24 | `evidencies/01/2026-11-30_dns-zonas.png` |
 | Red del servidor | 192.168.34.21/24, puerta de enlace 192.168.34.3, DHCP desactivado, DNS 127.0.0.1 y ::1 | idem |
 | VM del servidor en VirtualBox | 2048 MB, 2 procesadores, disco de 50 GB; adaptador 1 NAT y adaptador 2 en red interna `asir_lab` | `evidencies/01/2026-11-30_vbox-dc01-configuracion.png` |
 | Cliente | Windows 11 Home 23H2; nombre `DESKTOP-0QFI0TG`; 192.168.34.100/24; puerta 192.168.34.3; DHCP desactivado; **DNS 8.8.8.8 y 1.1.1.1** | `evidencies/01/2026-11-30_ipconfig-cliente.png` |
@@ -209,26 +205,24 @@ DC01 alojará AD DS y DNS (y, más adelante, los recursos SMB). Con solo dos ser
 - La puerta de enlace 192.168.34.3 es la MikroTik, que une la red interna con la del anfitrión.
 - El cliente usa servidores DNS públicos. Con esa configuración no podrá localizar el dominio: deberá apuntar a 192.168.34.21 antes de unirse.
 - La configuración de VirtualBox muestra dos adaptadores en el servidor, mientras que `ipconfig` solo lista un adaptador de Ethernet con la dirección 192.168.34.21. Por eso, el estado de la interfaz NAT dentro de Windows se comprobará antes de la promoción (apartado 2.7).
-- **El dominio y su controlador ya existen.** No hay registro en el repositorio de cuándo ni cómo se promocionó el servidor; el estado se toma de las comprobaciones anteriores, que son la fuente fiable.
-- El nombre del servidor es el generado por Windows. Al ser ya un controlador con los roles de maestro de operaciones, no se renombra: es una operación delicada que no aporta nada al funcionamiento del dominio. En la documentación se le denomina DC01.
-- La zona inversa de la red del laboratorio no existe y se creará.
+- El nombre del servidor es el generado por Windows. Se renombrará a `DC01` **antes** de instalar AD DS, porque renombrar un controlador de dominio ya promocionado es más delicado.
 
 ### 3.2 Decisiones de diseño
 
 | Aspecto | Decisión |
 |---|---|
-| Nombre DNS / NetBIOS | `asirlab.lan` / `ASIRLAB` (existentes) |
-| Estructura | Un bosque, un dominio, un sitio; DC01 (existente) y DC02 (Entrega 3) |
+| Nombre DNS / NetBIOS | `asirlab.lan` / `ASIRLAB` |
+| Estructura | Un bosque, un dominio, un sitio; dos controladores (DC01, DC02) |
 | OU | `Alcoi` con una OU por departamento (subOU `Usuarios` y `Equipos`) y OU `Administradores`, `Grupos`, `Servidores` y `Pruebas` |
 | Permisos | Modelo AGDLP: `GG_<Departamento>` y `DL_<Recurso>_<L/M>` |
 | Direccionamiento | Se conserva 192.168.34.0/24; DC02 en .22; clientes compatibles en .101 y .102 |
 | DNS de clientes | Únicamente los controladores del dominio |
 | DHCP | No se implanta |
-| DC01 | Una sola interfaz activa; no se renombra (ya es controlador); 4 GB de RAM |
+| DC01 | Una sola interfaz activa; renombrar a `DC01` antes de promocionar; 4 GB de RAM |
 
 ### 3.3 Configuración aplicada
 
-**Ninguna.** Este documento es un diseño. El ajuste de memoria, la desactivación de la interfaz NAT, la creación de la zona inversa, el cambio del DNS del cliente y la creación de OU, grupos y usuarios se realizarán en la Entrega 2 y se documentarán allí, con su punto de retorno (tarea 7). La promoción del servidor a controlador de dominio no forma parte de esta entrega porque ya está hecha.
+**Ninguna.** Este documento es un diseño. La renombración de DC01, el ajuste de memoria, la desactivación de la interfaz NAT, el cambio del DNS del cliente y la creación de OU, grupos y usuarios se realizarán en la Entrega 2 y se documentarán allí, con su punto de retorno (tarea 7).
 
 ---
 
@@ -237,7 +231,6 @@ DC01 alojará AD DS y DNS (y, más adelante, los recursos SMB). Con solo dos ser
 Esta tarea es de diseño y no modifica el sistema. Se han realizado únicamente las lecturas del apartado 3.1.
 
 **Observaciones relevantes para la implantación:**
-- El dominio responde: los servicios de directorio y DNS están en ejecución en DC01.
 - El DNS público del cliente es una configuración incompatible con el dominio. La comprobación práctica (resolución de nombres y comunicación entre cliente y servidor) se realiza en la tarea 6.
 - El resultado esperado de la unión del cliente Home sigue siendo negativo (tarea 3).
 
@@ -250,8 +243,7 @@ Esta tarea es de diseño y no modifica el sistema. Se han realizado únicamente 
 **Retorno:** no procede, al no haber cambios. Antes de cualquier cambio de la Entrega 2 se preparará una copia y un punto de retorno (tarea 7).
 
 **Riesgos del diseño:**
-- **Nombre del dominio:** `asirlab.lan` no sigue la práctica recomendada (subdominio registrado) y es difícil de cambiar al estar ya creado. Se acepta al ser un laboratorio aislado.
-- **Contenido existente del directorio:** este documento no recoge qué OU, usuarios o grupos contiene ya el dominio; el diseño propone una estructura y su implantación respetará lo que exista.
+- **Nombre del dominio:** `asirlab.lan` no sigue la práctica recomendada (subdominio registrado) y es difícil de cambiar tras la promoción. Se acepta al ser un laboratorio aislado.
 - **Recursos del anfitrión:** 16 GB obligan a no encender todas las máquinas a la vez. Si se supera ese límite, se documentará como N/C.
 - **Recursos en un controlador de dominio:** limitación descrita en el apartado 2.9.
 
@@ -261,7 +253,6 @@ Esta tarea es de diseño y no modifica el sistema. Se han realizado únicamente 
 - La estructura de OU, los nombres, la matriz de acceso y la asignación de memoria son **elaboración propia** a partir del enunciado y de los datos del laboratorio; no proceden de una norma.
 - Las cifras de memoria simultánea del apartado 2.8 son una estimación; no se ha medido el consumo real.
 - La memoria total del anfitrión (16 GB) es un dato aportado y no figura en las capturas.
-- No hay registro de cuándo ni cómo se creó el dominio, ni se ha inventariado su contenido (OU, usuarios, grupos, equipos); solo se han registrado las propiedades del dominio y de DNS del apartado 3.1.
 
 ---
 

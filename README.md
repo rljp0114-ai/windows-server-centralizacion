@@ -8,7 +8,7 @@ Proyecto individual de ASIX (CIP FP Batoi · Alcoi). Transformar el Windows Serv
 
 | Entrega | Reto | Estado |
 |---|---|---|
-| 1 | Auditoría y diseño | En curso: tareas 1 (edición y modalidad del servidor) y 2 (funciones de los servicios) completadas |
+| 1 | Auditoría y diseño | En curso: tareas 1 (edición y modalidad del servidor), 2 (funciones de los servicios) y 3 (ediciones de Windows 11 y unión a dominio) completadas |
 | 2 | Dominio y autenticación | Pendiente |
 | 3 | Redundancia y administración (DC02, GPO, SMB, LAPS) | Pendiente |
 | 4 | Seguridad y recuperación | Pendiente |

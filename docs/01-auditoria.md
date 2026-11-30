@@ -1,149 +1,140 @@
 # Entrega 1 · Auditoría del estado inicial
 
-> Estado: **en curso** (tarea 1 redactada; falta ejecutar las comprobaciones en la VM y adjuntar evidencias)
+> Estado: **tarea 1 completada y verificada** · Resto de tareas de la Entrega 1: pendientes
 > Última actualización: 2026-11-30
 
-Este documento sigue el guion obligatorio de seis apartados. Se irá ampliando con cada tarea de la Entrega 1. De momento recoge la **tarea 1**: comparar Windows Server 2025 Standard y Datacenter e identificar la edición real y el modo de instalación del servidor.
+Este documento sigue el guion obligatorio de seis apartados y se irá ampliando con cada tarea de la Entrega 1. De momento recoge la **tarea 1**: comparar Windows Server 2025 Standard y Datacenter, e identificar la edición real y la modalidad de instalación (Desktop Experience o Server Core) del servidor, sin presuponer la licencia ni los derechos de virtualización.
 
 ---
 
 ## 1. Necesidad de la empresa y resultado esperado
 
-La gerencia quiere saber si el Windows Server 2025 que ya tenemos en el entorno de pruebas es adecuado para ofrecer servicios corporativos (identidad, DNS, recursos compartidos, políticas) y qué hay que preparar antes de tocarlo.
+La empresa tiene **una única sede en Alcoi** y cinco departamentos: Dirección, Administración, Comercial, Producción y SAT. Dispone de un Windows Server 2025 instalado en su entorno de pruebas, pero **todavía no aprovecha los servicios de centralización**: el servidor está encendido, pero no gestiona usuarios, equipos ni recursos.
 
-Antes de decidir nada sobre roles hay que responder a tres preguntas de base:
+La gerencia quiere saber si ese servidor sirve para ofrecer servicios corporativos (cuentas únicas para los empleados, control central de los equipos, carpetas compartidas con permisos por departamento) y qué hay que preparar antes de tocarlo. Además pide que el sistema no dependa de un único servidor y que pueda crecer en el futuro.
 
-1. ¿Qué edición tenemos realmente instalada? (Standard, Datacenter, una versión de evaluación...)
-2. ¿Con qué modo de instalación? (Desktop Experience o Server Core), porque condiciona cómo vamos a administrarlo.
-3. ¿Qué límites y derechos conlleva esa edición? Y cuáles de ellos **no podemos afirmar** solo mirando el sistema.
+Antes de decidir qué instalar hay que responder a tres preguntas:
 
-**Resultado esperado:** una ficha del servidor con edición, versión, compilación y modo de instalación, respaldada por comandos y evidencias, y una comparativa Standard/Datacenter que justifique si la edición actual es suficiente para el proyecto.
+1. ¿Qué **edición** tenemos realmente? (Standard o Datacenter, completa o de evaluación)
+2. ¿En qué **modalidad** está instalado? (con escritorio o sin él)
+3. ¿Qué **derechos de licencia** podemos afirmar y cuáles no?
+
+**Resultado esperado:** una ficha del servidor respaldada por comandos y capturas, y una comparativa que justifique si la edición actual es adecuada para la empresa.
 
 ---
 
 ## 2. Explicación técnica, requisitos y alternativas
 
-### 2.1 Qué es una edición y por qué importa
+### 2.1 Qué es una edición
 
-Windows Server se vende en ediciones. Cada una trae el mismo núcleo del sistema, pero cambia **qué funciones avanzadas incluye, qué límites tiene y qué derechos de uso otorga la licencia**. Para este proyecto compararemos las dos que se pueden instalar en un entorno corporativo normal: **Standard** y **Datacenter**. Existe además *Datacenter: Azure Edition*, que según los términos de licenciamiento de Microsoft solo puede usarse como sistema operativo de virtualización en Azure y Azure Stack, así que no es una opción para nuestro laboratorio.
+Windows Server 2025 se ofrece en ediciones: versiones del mismo sistema con distinto equipamiento y distintas condiciones de licencia. Las dos que se comparan son **Standard** y **Datacenter**. Existe también *Datacenter: Azure Edition*, que según los términos de licencia de Microsoft solo puede usarse como sistema de virtualización en Azure y Azure Stack, por lo que no es una opción para este laboratorio.
 
-> Nota sobre Essentials: el material de clase la menciona (hasta 25 usuarios y 50 dispositivos). La página oficial de precios habla de dos ediciones principales, Standard y Datacenter, por lo que Essentials queda fuera de esta comparación. Conviene confirmarlo con el profesorado si se quiere tratar.
+> Essentials: el material de clase la menciona (hasta 25 usuarios y 50 dispositivos), pero la página oficial de precios habla de dos ediciones principales, Standard y Datacenter. Queda fuera de esta comparación.
 
 ### 2.2 Comparativa Standard vs Datacenter
 
-| Aspecto | Standard | Datacenter | Relevancia para nuestro proyecto |
+| Aspecto | Standard | Datacenter | Qué significa para la empresa de Alcoi |
 |---|---|---|---|
-| Modelo de licencia | Por núcleos físicos del servidor, más CAL (licencias de acceso de cliente) para usuarios o dispositivos | Por núcleos, más CAL | Igual en ambas. Hay que licenciar los núcleos y los accesos. |
-| Entornos de SO virtualizados (VM) permitidos por licencia | **2** | **Ilimitados** | Es la diferencia de licencia más importante. Con Standard se puede añadir más licencias para sumar de 2 en 2. |
-| Contenedores de Windows Server (sin aislamiento Hyper-V) | Ilimitados | Ilimitados | No afecta. |
-| Contenedores con aislamiento Hyper-V | 2 | Ilimitados | No afecta. |
-| Storage Spaces Direct | No | Sí | No lo usamos. Es almacenamiento definido por software en clúster. |
-| Storage Replica | 1 asociación, 1 grupo de recursos y un único volumen de 2 TB | Sin límite | No lo usamos, pero marca el techo de Standard. |
-| Network Controller | No | Sí | No lo usamos. Es para redes definidas por software. |
-| AD DS, DNS, DHCP, servicios de archivo, GPO, Hyper-V, Windows Server Backup, WSUS | Sí | Sí | **Todo lo que necesita este proyecto está en las dos ediciones.** |
+| Cómo se licencia | Por núcleos del procesador, más CAL (permiso de acceso por usuario o dispositivo) | Igual | No distingue entre ediciones. |
+| Entornos de sistema operativo virtualizados que cubre la licencia | **2** | **Ilimitados** | La empresa tendrá 2 servidores (DC01 y DC02). Standard llega. |
+| Contenedores con aislamiento Hyper-V | 2 | Ilimitados | No se usan. |
+| Storage Spaces Direct | No | Sí | No se usa (almacenamiento en clúster). |
+| Storage Replica | 1 asociación y un volumen de 2 TB | Sin límite | No se usa. |
+| Network Controller | No | Sí | No se usa (redes definidas por software). |
+| AD DS, DNS, DHCP, GPO, carpetas compartidas, Hyper-V, copias de seguridad | Sí | Sí | **Todo lo que necesita el proyecto está en ambas.** |
 
-**Cómo leer esta tabla.** Las funciones de identidad y administración que vamos a usar (AD DS, DNS, DHCP, GPO, SMB, Hyper-V, copias) no distinguen entre ediciones. La diferencia está en lo que rodea a la virtualización a gran escala y en funciones de centro de datos (almacenamiento replicado, redes definidas por software). Para una empresa de una sola sede, con cinco departamentos y dos controladores de dominio, Standard cubre las necesidades técnicas. Datacenter solo compensaría si el servidor fuese un host que aloja muchas VM Windows Server.
+**Conclusión de la comparativa:** las funciones de identidad, red, archivos y administración que se van a implantar no dependen de la edición. Datacenter solo aporta virtualización ilimitada y funciones de centro de datos que una oficina de cinco departamentos y dos servidores no necesita, y supondría un coste mayor sin beneficio. **Standard es la edición adecuada.**
 
-### 2.3 Lo que NO podemos presuponer (y el enunciado lo pide expresamente)
+### 2.3 Modalidades de instalación
 
-Aquí hay dos errores típicos que la comparativa no debe cometer.
+Edición y modalidad son decisiones independientes. Ambas ediciones se pueden instalar de dos formas:
 
-**a) Que el servidor sea Standard.** La infografía de clase dice «utilizaremos Windows Server 2025 Standard», pero eso es una intención didáctica, no una comprobación. La edición real se **lee del sistema**, no se da por supuesta. Puede ser Datacenter, o una versión de evaluación de cualquiera de las dos.
-
-**b) Que sepamos qué derechos de virtualización tenemos.** Cuando se dice que Standard permite 2 VM, eso es lo que concede **una licencia comprada y asignada**. Instalar el sistema no demuestra que esa licencia exista. Una VM de laboratorio puede estar en evaluación o activada por un programa educativo, y sus derechos son distintos o inexistentes. Desde dentro del sistema no se puede saber con qué licencia se adquirió. Por eso en la ficha pondremos **«licencia: origen por confirmar»** y no «2 VM permitidas».
-
-Hay además un tercer matiz práctico que conviene comprobar: las versiones de **evaluación** caducan. Si el ISO usado en la actividad anterior era de evaluación, el servidor tendrá fecha de caducidad y el punto de retorno de la tarea 7 cobra más importancia.
-
-### 2.4 Modo de instalación: Desktop Experience o Server Core
-
-La **edición** (Standard o Datacenter) y el **modo de instalación** son dos decisiones independientes. Ambas ediciones se pueden instalar de dos formas:
-
-- **Server con Desktop Experience:** instalación con interfaz gráfica completa (escritorio, Server Manager, herramientas gráficas).
-- **Server Core:** instalación mínima, sin entorno gráfico. Tiene menor huella en disco y menor superficie de ataque. Se administra por línea de comandos, PowerShell y herramientas remotas (RSAT, Windows Admin Center).
-
-Un detalle que lleva a confusión: en el asistente de instalación, la opción **sin** sufijo («Windows Server Standard») es **Server Core**, y la que dice **«with Desktop Experience»** es la que tiene interfaz gráfica.
-
-Otro detalle importante: según el material de formación de Microsoft, es una decisión crítica porque no se puede añadir ni quitar Desktop Experience después de instalar. Si el servidor es Core y se quiere GUI, hay que reinstalar.
-
-**Alternativas de administración según el modo:**
-
-| Modo | Administración habitual | Cuándo encaja |
+| | Desktop Experience | Server Core |
 |---|---|---|
-| Desktop Experience | Local con Server Manager y consolas MMC, o remota | Laboratorio de aprendizaje, primeros pasos con AD |
-| Server Core | Remota (RSAT, Windows Admin Center, PowerShell Remoting) | Producción con mínima superficie; ampliación Apte+ (DC02 en Core) |
+| Qué es | Con escritorio, ventanas y Server Manager | Mínima: sin escritorio, solo línea de comandos |
+| Cómo se administra | Directamente, con herramientas gráficas | Por comandos o a distancia (PowerShell, RSAT, Windows Admin Center) |
+| Recursos | Más consumo | Menos consumo y menor superficie de ataque (menos «puertas» por las que entrar) |
+| Dificultad | Más fácil de aprender | Más exigente |
+
+Detalles que conviene conocer:
+- En el asistente de instalación, las opciones **sin** «Desktop Experience» son las de **Server Core**.
+- No se puede añadir ni quitar el escritorio después de instalar; habría que reinstalar.
+- Para la empresa, Desktop Experience es adecuado en el servidor principal por facilidad de administración. Server Core se plantea como ampliación (Apte+) para DC02.
+
+### 2.4 Lo que no se puede presuponer
+
+- **La edición:** la infografía de clase dice «utilizaremos Standard», pero eso es una intención. La edición real se **lee del sistema**.
+- **Los derechos de virtualización:** que Standard cubra 2 entornos virtuales es lo que concede una licencia **adquirida y asignada**. Instalar el sistema no demuestra que exista esa licencia. Desde el propio servidor no se puede saber con qué licencia se obtuvo.
 
 ---
 
 ## 3. Estado anterior, decisiones y configuración aplicada
 
-> **Pendiente de ejecutar en la VM.** Los comandos son de solo lectura (no cambian nada). Ejecutarlos en PowerShell como administrador y guardar la salida en `evidencies/01/`.
+**Estado: ejecutado el 2026-11-30.** Todos los comandos son de solo lectura y no modifican el sistema. Se ejecutaron en PowerShell como administrador en el servidor.
 
-### 3.1 Identificar edición, versión y modo de instalación
+### 3.1 Comandos ejecutados
 
-**Comando 1: resumen del sistema**
-
+**Método A: resumen del sistema**
 ```powershell
 Get-ComputerInfo | Select-Object WindowsProductName, WindowsEditionId, WindowsInstallationType, OsVersion, OsBuildNumber
 ```
+`Get-ComputerInfo` pide al sistema su información y `Select-Object` filtra solo las columnas útiles.
 
-Cómo interpretarlo:
-- `WindowsProductName`: nombre comercial (p. ej. «Windows Server 2025 Standard»).
-- `WindowsEditionId`: identificador interno. Un valor que acaba en `Eval` (como `ServerStandardEval`) indica **versión de evaluación**.
-- `WindowsInstallationType`: **`Server`** significa Desktop Experience y **`Server Core`** significa Core. Este es el dato que resuelve el modo de instalación.
-- `OsVersion` y `OsBuildNumber`: versión y compilación, para registrar el nivel exacto de actualización.
-
-**Comando 2: edición vía DISM**
-
+**Método B: edición mediante DISM**
 ```powershell
 dism /online /Get-CurrentEdition
 ```
+DISM es la herramienta de Windows para gestionar imágenes del sistema; `/online` indica el sistema en ejecución. No distingue Core de Desktop Experience.
 
-Devuelve `Current Edition : ServerStandard` o `ServerDatacenter` (con `Eval` si es evaluación). Sirve como segunda fuente que confirma la edición. Ojo: DISM **no distingue** Core de Desktop Experience, por eso el comando 1 o el 3 son los que dan el modo.
-
-**Comando 3: registro (comprobación independiente)**
-
+**Método C: registro de Windows**
 ```powershell
 Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' | Select-Object ProductName, EditionID, InstallationType, CurrentBuild, DisplayVersion
 ```
+Lee el registro, la base de datos interna de configuración de Windows. Es una comprobación independiente de las otras.
 
-Lee directamente el registro. Si `InstallationType` vale `Server Core` es Core; si vale `Server` es Desktop Experience. Es útil porque funciona incluso si `Get-ComputerInfo` va lento o falla.
-
-**Comando 4: estado de la activación y caducidad**
-
+**Caducidad de la activación**
 ```powershell
-slmgr /dlv
 slmgr /xpr
 ```
+Muestra en una ventana si la activación es permanente o cuándo expira.
 
-`/dlv` muestra una ventana con la descripción de la licencia y el canal (evaluación, retail, volumen...). `/xpr` indica si la activación es permanente o cuándo caduca. Esto responde a «no presupongas la licencia»: documenta **lo que el sistema declara**, sin inventar derechos.
+### 3.2 Resultados observados
 
-**Comando 5 (opcional): ediciones a las que se podría convertir**
-
-```powershell
-dism /online /Get-TargetEditions
-```
-
-Solo informa. **No ejecutar `/Set-Edition`**: cambia la edición y no forma parte de esta tarea.
-
-### 3.2 Tabla de resultados (rellenar con la salida real)
-
-| Dato | Valor observado | Fuente (comando) |
+| Dato | Valor observado | Fuente |
 |---|---|---|
-| Nombre del producto | _pendiente_ | Comando 1 |
-| Edición (EditionID) | _pendiente_ | Comandos 1, 2 y 3 |
-| ¿Evaluación? | _pendiente_ | Comando 1 (`Eval`) y comando 4 |
-| Versión y compilación | _pendiente_ | Comando 1 |
-| Modo de instalación | _pendiente_ | Comandos 1 y 3 |
-| Estado de activación / caducidad | _pendiente_ | Comando 4 |
+| Producto | Windows Server 2025 Standard Evaluation | Métodos A y C |
+| Edición (EditionID) | `ServerStandardEval` | Métodos A, B y C |
+| ¿Evaluación? | **Sí** (sufijo `Eval`) | Métodos A, B y C |
+| Modalidad de instalación | **Desktop Experience** (`InstallationType: Server`) | Métodos A y C |
+| Versión | 24H2 | Método C |
+| Compilación | 26100 (OsVersion 10.0.26100) | Métodos A y C |
+| Versión de imagen | 10.0.26100.1742 | Método B |
+| Caducidad de la activación | **15/05/2027 17:08:41** (activación con límite de tiempo) | `slmgr /xpr` |
 | Origen de la licencia | **Por confirmar** (no deducible desde el sistema) | — |
 
-### 3.3 Decisión (se completa tras las comprobaciones)
+Evidencias:
+- Métodos A y B: `evidencies/01/2026-11-30_edicion-A-computerinfo-dism.png`
+- Método C: `evidencies/01/2026-11-30_edicion-C-registro.png`
+- Caducidad: `evidencies/01/2026-11-30_caducidad-slmgr-xpr.png`
 
-- Si es **Standard** (completa o Eval) con **Desktop Experience**: es adecuado. Cubre AD DS, DNS, SMB, GPO y LAPS, y la GUI facilita el aprendizaje.
-- Si es **Datacenter**: también es adecuado técnicamente, pero se documenta que sus derechos extra no se aprovechan en este proyecto.
-- Si es **Server Core**: la administración será remota desde el cliente Windows 11 (RSAT/WAC). Habrá que dejarlo preparado antes de la Entrega 2.
+![Métodos A y B](../evidencies/01/2026-11-30_edicion-A-computerinfo-dism.png)
+![Método C](../evidencies/01/2026-11-30_edicion-C-registro.png)
+![Caducidad](../evidencies/01/2026-11-30_caducidad-slmgr-xpr.png)
 
-_Decisión final: pendiente de las evidencias._
+### 3.3 Interpretación
+
+- `ServerStandardEval` se lee en tres partes: `Server` + `Standard` + `Eval`. El sufijo indica una **versión de evaluación**: prueba gratuita con fecha límite, no una licencia comprada.
+- `InstallationType: Server` indica **Desktop Experience**. Si fuera Core, el valor sería `Server Core`.
+- A fecha 2026-11-30 quedan unos **166 días** hasta la caducidad (cálculo propio a partir de la fecha mostrada por `slmgr`).
+
+### 3.4 Decisión
+
+El servidor es **adecuado** para el proyecto:
+- Es **Standard**, la edición que encaja con una sede única de cinco departamentos y dos controladores de dominio.
+- Es **Desktop Experience**, lo que facilita la administración y el aprendizaje durante el proyecto.
+- Al ser **evaluación**, no se afirma ningún derecho de licencia ni de virtualización. Se documenta como versión de laboratorio con caducidad conocida.
+
+Decisión sobre la modalidad: se mantiene Desktop Experience en este servidor. Una instalación Server Core solo se plantea para DC02 como ampliación (Apte+), porque no se puede cambiar de modalidad sin reinstalar.
 
 ---
 
@@ -151,24 +142,30 @@ _Decisión final: pendiente de las evidencias._
 
 | Prueba | Tipo | Resultado esperado | Resultado real |
 |---|---|---|---|
-| Los tres métodos (comandos 1, 2 y 3) coinciden en la edición | Positiva | Mismo valor de edición | _pendiente_ |
-| `InstallationType` coincide con lo que se ve en pantalla (¿hay escritorio y Server Manager?) | Positiva | Coherente | _pendiente_ |
-| Si `slmgr /xpr` indica caducidad, comprobar la fecha | Negativa / riesgo | Fecha registrada | _pendiente_ |
-| Se confirma que ningún comando ha modificado el sistema (todo es lectura) | Control | Sin cambios | _pendiente_ |
+| Los métodos A, B y C coinciden en la edición | Positiva | Mismo valor | **Correcto**: `ServerStandardEval` en los tres |
+| `InstallationType` coincide en los métodos A y C | Positiva | Mismo valor | **Correcto**: `Server` en ambos |
+| Coherencia con lo observado en pantalla (escritorio y Server Manager visibles) | Positiva | Desktop Experience | **Correcto** (se aprecia el entorno gráfico en las capturas) |
+| La activación tiene fecha de caducidad | Negativa / riesgo | Fecha registrada | **Detectado**: expira el 15/05/2027 17:08:41 |
+| El sistema no se modifica durante la prueba | Control | Sin cambios | **Correcto**: solo comandos de lectura |
 
-Evidencias: `evidencies/01/AAAA-MM-DD_edicion-*.txt|png` (sin datos sensibles).
+**Incidencias:** ninguna.
 
-**Incidencias:** ninguna registrada todavía.
+**Observación (por verificar):** la versión de imagen 10.0.26100.1742 podría indicar que el servidor no tiene actualizaciones instaladas. No se ha comprobado; se revisará al preparar DC02, donde se pide justificar la actualización.
 
 ---
 
 ## 5. Procedimiento de retorno, riesgos y limitaciones pendientes
 
-- **Retorno:** los comandos de esta tarea son de solo lectura, no requieren punto de retorno. El snapshot o copia previo a instalar AD DS pertenece a la tarea 7.
-- **Riesgo a evitar:** no ejecutar `dism /Set-Edition` ni cambiar claves de producto en esta fase.
-- **Limitaciones:**
-  - El origen y los derechos de la licencia no se pueden confirmar desde el sistema. Queda como «por confirmar».
-  - Las comparativas de Microsoft cambian entre versiones. Se registra la fecha de consulta.
+**Retorno:** los comandos ejecutados son de solo lectura, por lo que no requieren punto de retorno. La copia o instantánea previa a instalar AD DS pertenece a la tarea 7 de esta entrega.
+
+**Riesgos:**
+- **Caducidad de la evaluación (15/05/2027):** si el laboratorio se reutiliza después de esa fecha, el servidor dejará de funcionar con normalidad. Al ser el futuro controlador de dominio, afectaría a todo lo que dependa de él. Para el calendario del proyecto no es un problema.
+- No ejecutar `dism /Set-Edition` ni cambiar claves de producto: modifica el sistema y no forma parte de esta tarea.
+
+**Limitaciones pendientes:**
+- El origen y los derechos de la licencia no se pueden confirmar desde el sistema. Queda **por confirmar**.
+- No se ha determinado dónde se ejecutan las VM (el host). La regla de «2 entornos virtuales por licencia» se aplica al licenciar un servidor físico; si el laboratorio corre sobre un ordenador personal con un programa de virtualización, esa regla no le afecta directamente. **Es una hipótesis**: se consultará al profesorado.
+- Las comparativas de Microsoft cambian entre versiones; se registra la fecha de consulta.
 
 ---
 
@@ -177,12 +174,12 @@ Evidencias: `evidencies/01/AAAA-MM-DD_edicion-*.txt|png` (sin datos sensibles).
 Consultadas el **2026-11-30**.
 
 - Comparación de ediciones de Windows Server (Microsoft Learn): https://learn.microsoft.com/en-us/windows-server/get-started/editions-comparison
-- Límites y bloqueos por edición, incluyendo derechos de virtualización (Microsoft Learn): https://learn.microsoft.com/en-us/windows-server/get-started/locks-limits
-- Guía de licenciamiento de Windows Server 2025 (Microsoft): https://www.microsoft.com/licensing/guidance/Windows-Server-2025
-- Términos de producto de Windows Server Standard/Datacenter (Microsoft Licensing): https://www.microsoft.com/licensing/terms/productoffering/WindowsServerStandardDatacenterEssentials/OVOVS
+- Límites y bloqueos por edición, incluida la virtualización (Microsoft Learn): https://learn.microsoft.com/en-us/windows-server/get-started/locks-limits
+- Guía de licencias de Windows Server 2025 (Microsoft): https://www.microsoft.com/licensing/guidance/Windows-Server-2025
+- Términos de producto de Windows Server Standard, Datacenter y Essentials (Microsoft Licensing): https://www.microsoft.com/licensing/terms/productoffering/WindowsServerStandardDatacenterEssentials/OVOVS
 - Precios y ediciones de Windows Server: https://microsoft.com/cloud-platform/windows-server-pricing
 - Qué es Server Core (Microsoft Learn): https://learn.microsoft.com/en-us/windows-server/administration/server-core/what-is-server-core
-- Primeros pasos con Server Core, opciones del asistente de instalación (Microsoft Learn): https://learn.microsoft.com/en-us/windows-server/get-started/getting-started-with-server-core
+- Primeros pasos con Server Core y opciones del asistente (Microsoft Learn): https://learn.microsoft.com/en-us/windows-server/get-started/getting-started-with-server-core
 - Cómo determinar si se ejecuta Server Core, valor `InstallationType` (Microsoft): https://learn.microsoft.com/previous-versions/windows/desktop/legacy/hh846315(v=vs.85)
 
-**Uso de IA:** este documento ha sido redactado con ayuda de Claude (Anthropic) a partir de las fuentes anteriores. Los comandos y las conclusiones deben ser verificados por el alumno en su propia VM antes de la entrega. El apartado 3 queda pendiente hasta tener las evidencias reales.
+**Uso de IA:** la comparativa, la redacción y la interpretación de resultados se han elaborado con ayuda de Claude (Anthropic) a partir de las fuentes anteriores. Los comandos y las capturas son del propio servidor del alumno, que los ejecutó y verificó. La duración habitual de las evaluaciones y el comportamiento al caducar no proceden de una fuente oficial consultada y no se afirman en este documento.

@@ -145,7 +145,7 @@ El laboratorio ya utiliza la red **192.168.34.0/24**, con la puerta de enlace en
 
 ### 2.7 Un controlador de dominio con una sola interfaz de red
 
-Un controlador con varias interfaces ("multihomed") puede registrar en el DNS direcciones que no corresponden a la red del dominio, y Microsoft documenta problemas de comunicación y de resolución por esa causa. **Decisión:** DC01 usa **una sola interfaz**, la de la red interna `asir_lab` (192.168.34.21), y sale a internet por la puerta de enlace 192.168.34.3. La máquina virtual actual se creó con un único adaptador, de modo que Windows solo ve uno (apartado 3.1); no se añadirá ninguno más.
+Un controlador con varias interfaces ("multihomed") puede registrar en el DNS direcciones que no corresponden a la red del dominio, y Microsoft documenta problemas de comunicación y de resolución por esa causa. **Decisión:** DC01 usa **una sola interfaz**, la de la red interna `asir_lab` (192.168.34.21), y sale a internet por la puerta de enlace 192.168.34.3. Windows ve un único adaptador (apartado 3.1) y no se añadirá ninguno más.
 
 ### 2.8 Roles de cada VM y recursos
 
@@ -223,7 +223,7 @@ DC01 alojará AD DS y DNS (y, más adelante, los recursos SMB). Con solo dos ser
 
 ### 3.3 Configuración aplicada
 
-**Preparación del servidor (ejecutada el 2026-11-30):** se creó una VM nueva de Windows Server 2025 Standard Evaluation con Desktop Experience, 4 GB de RAM y un único adaptador en la red interna `asir_lab`; se le asignó el nombre `DC01` y la IP fija 192.168.34.21/24 con puerta de enlace 192.168.34.3 y DNS 1.1.1.1; y se creó la instantánea `limpio-sin-AD`. En PowerShell, como administrador, equivale a:
+**Preparación del servidor (ejecutada el 2026-11-30):** se creó una VM nueva de Windows Server 2025 Standard Evaluation con Desktop Experience, 4 GB de RAM y conexión a la red interna `asir_lab`; se le asignó el nombre `DC01` y la IP fija 192.168.34.21/24 con puerta de enlace 192.168.34.3 y DNS 1.1.1.1; y se creó la instantánea `limpio-sin-AD`. En PowerShell, como administrador, equivale a:
 
 ```powershell
 New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 192.168.34.21 -PrefixLength 24 -DefaultGateway 192.168.34.3
@@ -243,7 +243,7 @@ Esta tarea es de diseño. Las comprobaciones del apartado 3.1 son de solo lectur
 - El DNS público del cliente es una configuración incompatible con el dominio. La comprobación práctica (resolución de nombres y comunicación entre cliente y servidor) se realiza en la tarea 6.
 - El resultado esperado de la unión del cliente Home sigue siendo negativo (tarea 3).
 
-**Incidencias:** se partía de una VM de la actividad anterior que ya contenía un dominio `asirlab.lan` con su controlador. Para ejecutar la Entrega 2 desde cero, tal como plantea el enunciado, se sustituyó por una VM nueva; la antigua se conserva apagada.
+**Incidencias:** se partía de una VM de la actividad anterior que ya contenía un dominio `asirlab.lan` con su controlador. Para ejecutar la Entrega 2 desde cero, tal como plantea el enunciado, se sustituyó por una VM nueva.
 
 ---
 

@@ -1,0 +1,16 @@
+PS C:\Users\Administrador> Get-WinEvent -FilterHashtable @{LogName='System'; Level=2; StartTime=[datetime]'2026-12-01 09:41'} | Format-Table TimeCreated, Id, ProviderName -AutoSize
+
+TimeCreated            Id ProviderName
+-----------            -- ------------
+01/12/2026 11:36:25     7 Microsoft-Windows-Kerberos-Key-Distribution-Center
+01/12/2026 9:43:55  10028 Microsoft-Windows-DistributedCOM
+
+
+PS C:\Users\Administrador> Get-WinEvent -FilterHashtable @{LogName='DFS Replication'; Level=2,3; StartTime=[datetime]'2026-12-01 09:30'} | Format-Table TimeCreated, Id, Message -AutoSize
+
+TimeCreated           Id Message
+-----------           -- -------
+01/12/2026 11:35:56 1202 El servicio de replicación DFS no puede establecer contacto con el controlador de dominio  ...
+01/12/2026 9:38:57  1202 El servicio de replicación DFS no puede establecer contacto con el controlador de dominio  ...
+01/12/2026 9:36:19  6016 El servicio de replicación DFS no pudo actualizar la configuración de Servicios de dominio ...
+01/12/2026 9:31:17  1202 El servicio de replicación DFS no puede establecer contacto con el controlador de dominio  ...

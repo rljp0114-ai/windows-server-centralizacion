@@ -1,0 +1,12 @@
+PS C:\Users\Administrador> Restart-Service nlasvc -Force
+PS C:\Users\Administrador> Start-Sleep 10
+PS C:\Users\Administrador> Get-NetConnectionProfile
+
+
+Name                     : Red 2
+InterfaceAlias           : Ethernet
+InterfaceIndex           : 12
+NetworkCategory          : Public
+DomainAuthenticationKind : None
+IPv4Connectivity         : Internet
+IPv6Connectivity         : NoTraffic

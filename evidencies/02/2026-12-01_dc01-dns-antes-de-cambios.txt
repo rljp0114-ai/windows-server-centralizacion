@@ -1,0 +1,51 @@
+PS C:\Users\Administrador> Get-DnsServerZone
+
+ZoneName                            ZoneType        IsAutoCreated   IsDsIntegrated  IsReverseLookupZone  IsSigned
+--------                            --------        -------------   --------------  -------------------  --------
+_msdcs.asirlab.lan                  Primary         False           True            False                False
+0.in-addr.arpa                      Primary         True            False           True                 False
+127.in-addr.arpa                    Primary         True            False           True                 False
+255.in-addr.arpa                    Primary         True            False           True                 False
+asirlab.lan                         Primary         False           True            False                False
+
+
+PS C:\Users\Administrador> Get-DnsServerResourceRecord -ZoneName asirlab.lan -Name dc01
+
+HostName                  RecordType Type       Timestamp            TimeToLive      RecordData
+--------                  ---------- ----       ---------            ----------      ----------
+dc01                      A          1          0                    01:00:00        192.168.34.21
+
+
+PS C:\Users\Administrador> Get-DnsServerForwarder
+
+
+UseRootHint        : True
+Timeout(s)         : 3
+EnableReordering   : True
+IPAddress          : 1.1.1.1
+ReorderedIPAddress : 1.1.1.1
+
+
+
+PS C:\Users\Administrador> nslookup -type=SRV _ldap._tcp.dc._msdcs.asirlab.lan
+Servidor:  localhost
+Address:  ::1
+
+_ldap._tcp.dc._msdcs.asirlab.lan        SRV service location:
+          priority       = 0
+          weight         = 100
+          port           = 389
+          svr hostname   = dc01.asirlab.lan
+dc01.asirlab.lan        internet address = 192.168.34.21
+PS C:\Users\Administrador> nslookup dc01.asirlab.lan
+Servidor:  localhost
+Address:  ::1
+
+Nombre:  dc01.asirlab.lan
+Address:  192.168.34.21
+
+PS C:\Users\Administrador> nslookup 192.168.34.21
+Servidor:  localhost
+Address:  ::1
+
+*** localhost no encuentra 192.168.34.21: Non-existent domain

@@ -1,0 +1,61 @@
+PS C:\Users\Administrador> Add-DnsServerPrimaryZone -NetworkId 192.168.34.0/24 -ReplicationScope Domain
+PS C:\Users\Administrador> Set-DnsServerForwarder -IPAddress 1.1.1.1,8.8.8.8
+PS C:\Users\Administrador> ipconfig /registerdns
+
+Configuración IP de Windows
+
+Se inició el registro de los registros de recursos DNS para todos
+los adaptadores de este equipo. Cualquier error se notificará en
+el Visor de eventos en 15 minutos.
+PS C:\Users\Administrador> Start-Sleep 30
+PS C:\Users\Administrador> Get-DnsServerZone
+
+ZoneName                            ZoneType        IsAutoCreated   IsDsIntegrated  IsReverseLookupZone  IsSigned
+--------                            --------        -------------   --------------  -------------------  --------
+_msdcs.asirlab.lan                  Primary         False           True            False                False
+0.in-addr.arpa                      Primary         True            False           True                 False
+127.in-addr.arpa                    Primary         True            False           True                 False
+255.in-addr.arpa                    Primary         True            False           True                 False
+34.168.192.in-addr.arpa             Primary         False           True            True                 False
+asirlab.lan                         Primary         False           True            False                False
+
+
+PS C:\Users\Administrador> Get-DnsServerForwarder
+
+
+UseRootHint        : True
+Timeout(s)         : 3
+EnableReordering   : True
+IPAddress          : {1.1.1.1, 8.8.8.8}
+ReorderedIPAddress : {1.1.1.1, 8.8.8.8}
+
+
+
+PS C:\Users\Administrador> nslookup 192.168.34.21
+Servidor:  localhost
+Address:  ::1
+
+Nombre:  DC01.asirlab.lan
+Address:  192.168.34.21
+
+PS C:\Users\Administrador> Resolve-DnsName www.microsoft.com -Server 127.0.0.1
+
+Name                           Type   TTL   Section    NameHost
+----                           ----   ---   -------    --------
+www.microsoft.com              CNAME  159   Answer     www.microsoft.com-c-3.edgekey.net
+www.microsoft.com-c-3.edgekey. CNAME  159   Answer     e13678.dscb.akamaiedge.net
+net
+
+Name       : e13678.dscb.akamaiedge.net
+QueryType  : AAAA
+TTL        : 8
+Section    : Answer
+IP6Address : 2a02:26f0:1380:3bd::356e
+
+(... otros cuatro registros AAAA omitidos en este archivo ...)
+
+Name       : e13678.dscb.akamaiedge.net
+QueryType  : A
+TTL        : 9
+Section    : Answer
+IP4Address : 2.19.221.196

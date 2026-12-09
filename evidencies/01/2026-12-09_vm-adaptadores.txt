@@ -8,3 +8,14 @@ TrueNAS  : memory=3072 cpus=2  nic1="intnet"  nic2="hostonly"  nic3="hostonly"  
 # Discos (rutas del host omitidas): DC01, CLIWIN01, CLIWIN02 y Mikrotik muestran un único disco cuyo fichero activo es una imagen de instantánea
 # (carpeta Snapshots de la VM). Ese fichero no indica la capacidad del disco; falta consultar la capacidad base.
 # Nombre de la red interna indicado por el alumno: asir_lab
+
+# VBoxManage list hdds (rutas e identificadores omitidos). Capacidad máxima de los discos base de las VM del laboratorio:
+Mikrotik : 2048 MB
+DC01     : 40960 MB (con cadena de instantáneas)
+CLIWIN01 : 65536 MB (con instantánea)
+CLIWIN02 : 65536 MB (disco clonado del de CLIWIN01; con instantánea)
+TrueNAS  : dos discos de 20480 MB (con instantáneas)
+CLILIN01 : un disco de 20480 MB ya registrado en VirtualBox
+# Suma de capacidades máximas del laboratorio: 2 + 40 + 64 + 64 + 40 + 20 = 230 GB (DC02 aún sin crear).
+# La capacidad es el máximo; el tamaño real ocupado en el host no se ha consultado.
+# 2026-12-09: el alumno cambia el adaptador 1 de Mikrotik de puente (bridged) a NAT. Resultado en RouterOS y salida a Internet sin comprobar todavía.

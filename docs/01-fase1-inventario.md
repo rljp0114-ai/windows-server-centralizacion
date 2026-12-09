@@ -20,19 +20,25 @@ El host es Linux Mint con VirtualBox. Las consultas del host se hacen con herram
 | Máquina | Sistema y edición | CPU virtuales | RAM | Disco(s) | Espacio libre | Adaptadores |
 |---|---|---|---|---|---|---|
 | Host | Linux Mint 22.3 (Zena), VirtualBox 7.0.20 | 8 CPU lógicas | 14 GiB (10 GiB disponibles en la consulta) | `sda` 931,5 GB (`/` 122,6 GB y `/home` 808,4 GB) y `nvme0n1` 447,1 GB sin montar | `/` 84 GB y `/home` 473 GB | Sin consultar |
-| SERCOM (VM `Mikrotik`) | RouterOS, versión sin consultar | 1 | 256 MB | Sin consultar | Sin consultar | nic1 en modo puente y nic2 en red interna |
-| DC01 | Windows Server 2025 Standard Evaluation, Desktop Experience | 2 | 4096 MB | Sin consultar | Sin consultar | nic1 en red interna |
-| CLIWIN01 (VM `CLIWIN01`; nombre de Windows hoy `PC-COM-01`) | Windows 11 Pro | 2 | 4096 MB | Sin consultar | Sin consultar | nic1 en red interna |
-| CLIWIN02 (VM `CLIWIN02`; nombre de Windows hoy `PC-ADM-01`) | Windows 11 Pro | 2 | 4096 MB | Sin consultar | Sin consultar | nic1 en red interna |
-| SERNAS (VM `TrueNAS`, existe) | TrueNAS, versión sin consultar | 2 | 3072 MB | Dos discos IDE; capacidad sin consultar | Sin consultar | nic1 en red interna; nic2 y nic3 en solo anfitrión |
-| CLILIN01 (VM nueva, a instalar) | Debian con escritorio | A decidir | A decidir | A decidir | — | Red interna |
+| SERCOM (VM `Mikrotik`) | RouterOS, versión sin consultar | 1 | 256 MB | 2 GB | Sin consultar | nic1 en NAT (antes en modo puente) y nic2 en red interna |
+| DC01 | Windows Server 2025 Standard Evaluation, Desktop Experience | 2 | 4096 MB | 40 GB | Sin consultar | nic1 en red interna |
+| CLIWIN01 (VM `CLIWIN01`; nombre de Windows hoy `PC-COM-01`) | Windows 11 Pro | 2 | 4096 MB | 64 GB | Sin consultar | nic1 en red interna |
+| CLIWIN02 (VM `CLIWIN02`; nombre de Windows hoy `PC-ADM-01`) | Windows 11 Pro | 2 | 4096 MB | 64 GB | Sin consultar | nic1 en red interna |
+| SERNAS (VM `TrueNAS`, existe) | TrueNAS, versión sin consultar | 2 | 3072 MB | Dos discos de 20 GB | Sin consultar | nic1 en red interna; nic2 y nic3 en solo anfitrión |
+| CLILIN01 (VM nueva, a instalar) | Debian con escritorio | A decidir | A decidir | Un disco de 20 GB ya registrado | — | Red interna |
 | DC02 (fase 3, a crear) | Windows Server 2025 Server Core | | | | | LAN interna |
 
-Evidencias: `evidencies/01/2026-12-09_host-inventario.txt` y `evidencies/01/2026-12-09_vm-adaptadores.txt`. El fichero de disco activo de DC01, CLIWIN01, CLIWIN02 y `Mikrotik` es una imagen de instantánea, que no indica la capacidad del disco; la capacidad base se consulta con `VBoxManage list hdds`. La red interna se llama `asir_lab`.
+Evidencias: `evidencies/01/2026-12-09_host-inventario.txt` y `evidencies/01/2026-12-09_vm-adaptadores.txt`. Las capacidades son las máximas de los discos base (consultadas con `VBoxManage list hdds`); el fichero activo es una imagen de instantánea. No se ha consultado el tamaño realmente ocupado en el host ni el espacio libre dentro de cada sistema. La suma de las capacidades máximas del laboratorio es de 230 GB (2 + 40 + 64 + 64 + 40 + 20), sin contar DC02, frente a 473 GB libres en `/home`. El disco de CLIWIN02 es un clon del de CLIWIN01. La red interna se llama `asir_lab`.
 
 Otras VM registradas en VirtualBox que no figuran en el enunciado: `W11`, `Windows Server 2025`, `Windows11 Cliente`, `ISO-Linux-rosas` y `GNS3 VM`. Ocupan disco, pero no RAM mientras estén apagadas.
 
-### 3.2 Nombres e IP
+### 3.2 Cambios realizados
+
+| Fecha | Equipo | Valor anterior | Cambio | Resultado |
+|---|---|---|---|---|
+| 2026-12-09 | SERCOM (`Mikrotik`) | Adaptador 1 en modo puente | Adaptador 1 en NAT | Hecho por el alumno; sin comprobar todavía la IP WAN de RouterOS ni la salida a Internet |
+
+### 3.3 Nombres e IP
 
 | Equipo | Valor anterior | Valor objetivo | Resultado real | Evidencia |
 |---|---|---|---|---|
@@ -43,7 +49,7 @@ Otras VM registradas en VirtualBox que no figuran en el enunciado: `W11`, `Windo
 
 ## 4. Pruebas positivas y negativas, incidencias
 
-**Adaptadores.** DC01, CLIWIN01 y CLIWIN02 solo tienen un adaptador en red interna, como pide el enunciado. La VM `Mikrotik` tiene dos, pero el de salida (nic1) está en modo puente y el enunciado indica una interfaz WAN en modo NAT de la plataforma de virtualización. En modo puente la VM queda en la red física del host, no en la red NAT de VirtualBox. Es una diferencia con el enunciado que se consulta con el profesorado, que facilita o revisa SERCOM; no se cambia por cuenta propia.
+**Adaptadores.** DC01, CLIWIN01 y CLIWIN02 solo tienen un adaptador en red interna, como pide el enunciado. La VM `Mikrotik` tiene dos y su adaptador de salida (nic1) estaba en modo puente; el enunciado indica una interfaz WAN en modo NAT de la plataforma de virtualización. En modo puente la VM queda en la red física del host, y expone el lado WAN de SERCOM a esa red. El 2026-12-09 se cambió a NAT (apartado 3.2). Falta comprobar la IP WAN y la salida a Internet.
 
 **TrueNAS.** La VM tiene 3072 MB de RAM. La guía oficial de hardware de TrueNAS Community Edition indica un mínimo de 8 GB de memoria, y la guía de SCALE recomienda añadir 2 GB para la caché de Winbind cuando se integra con directorios. Además, nic2 y nic3 están en modo solo anfitrión, y el enunciado indica que las VM distintas de SERCOM se conectan solo a la LAN interna. Estas dos cuestiones se tienen en cuenta en la comparación entre SERNAS y DC01 de la fase 3.
 

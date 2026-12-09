@@ -36,7 +36,7 @@ Otras VM registradas en VirtualBox que no figuran en el enunciado: `W11`, `Windo
 
 | Fecha | Equipo | Valor anterior | Cambio | Resultado |
 |---|---|---|---|---|
-| 2026-12-09 | SERCOM (`Mikrotik`) | Adaptador 1 en modo puente | Adaptador 1 en NAT | Hecho por el alumno; sin comprobar todavía la IP WAN de RouterOS ni la salida a Internet |
+| 2026-12-09 | SERCOM (`Mikrotik`) | Adaptador 1 en modo puente | Adaptador 1 en NAT | Correcto: `ether1` obtiene `10.0.2.15/24` por DHCP y `ping 1.1.1.1` recibe 12 de 12 respuestas (`evidencies/01/2026-12-09_vm-adaptadores.txt`) |
 
 ### 3.3 Nombres e IP
 
@@ -49,7 +49,9 @@ Otras VM registradas en VirtualBox que no figuran en el enunciado: `W11`, `Windo
 
 ## 4. Pruebas positivas y negativas, incidencias
 
-**Adaptadores.** DC01, CLIWIN01 y CLIWIN02 solo tienen un adaptador en red interna, como pide el enunciado. La VM `Mikrotik` tiene dos y su adaptador de salida (nic1) estaba en modo puente; el enunciado indica una interfaz WAN en modo NAT de la plataforma de virtualización. En modo puente la VM queda en la red física del host, y expone el lado WAN de SERCOM a esa red. El 2026-12-09 se cambió a NAT (apartado 3.2). Falta comprobar la IP WAN y la salida a Internet.
+**Adaptadores.** DC01, CLIWIN01 y CLIWIN02 solo tienen un adaptador en red interna, como pide el enunciado. La VM `Mikrotik` tiene dos y su adaptador de salida (nic1) estaba en modo puente; el enunciado indica una interfaz WAN en modo NAT de la plataforma de virtualización. En modo puente la VM queda en la red física del host, y expone el lado WAN de SERCOM a esa red. El 2026-12-09 se cambió a NAT (apartado 3.2). Se comprobó la IP WAN y la salida a Internet.
+
+**Incidencia: licencia de SERCOM.** El 2026-12-09 la consola de la VM `Mikrotik` mostró «license expired» y, según el alumno, cuando no lo muestra la VM se apaga. La edición instalada (x86 o CHR) y el estado de la licencia no se han consultado todavía, por lo que la causa no está comprobada. Un SERCOM que se apaga deja a DC01 y a los clientes sin puerta de enlace ni Internet.
 
 **TrueNAS.** La VM tiene 3072 MB de RAM. La guía oficial de hardware de TrueNAS Community Edition indica un mínimo de 8 GB de memoria, y la guía de SCALE recomienda añadir 2 GB para la caché de Winbind cuando se integra con directorios. Además, nic2 y nic3 están en modo solo anfitrión, y el enunciado indica que las VM distintas de SERCOM se conectan solo a la LAN interna. Estas dos cuestiones se tienen en cuenta en la comparación entre SERNAS y DC01 de la fase 3.
 

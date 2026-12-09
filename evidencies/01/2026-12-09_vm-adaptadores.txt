@@ -19,3 +19,11 @@ CLILIN01 : un disco de 20480 MB ya registrado en VirtualBox
 # Suma de capacidades máximas del laboratorio: 2 + 40 + 64 + 64 + 40 + 20 = 230 GB (DC02 aún sin crear).
 # La capacidad es el máximo; el tamaño real ocupado en el host no se ha consultado.
 # 2026-12-09: el alumno cambia el adaptador 1 de Mikrotik de puente (bridged) a NAT. Resultado en RouterOS y salida a Internet sin comprobar todavía.
+
+# 2026-12-09 18:30 Comprobación del NAT en SERCOM (consola de la VM Mikrotik, nombre de equipo MikroTik-Lab)
+/ip address print
+ 0   192.168.34.3/24  red 192.168.34.0   interfaz ether2   (comentario: LAN Lab)
+ 1 D 10.0.2.15/24     red 10.0.2.0       interfaz ether1   (dinámica)
+/ping 1.1.1.1  -> enviados 12, recibidos 12, pérdida 0 %, rtt medio unos 1 ms
+# Resultado: con el adaptador 1 en NAT, ether1 obtiene 10.0.2.15/24 y hay salida a Internet.
+# Incidencia: la consola mostró «license expired» y, según el alumno, cuando no lo muestra la VM se apaga sola.

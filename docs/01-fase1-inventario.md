@@ -15,9 +15,11 @@ Pendiente de redactar con palabras propias y fuente oficial (host y VM, recursos
 
 ### 3.1 Inventario (estado a fecha de la anotación)
 
+El host es Linux Mint con VirtualBox. Las consultas del host se hacen con herramientas de Linux (`lsb_release -a`, `lscpu`, `free -h`, `lsblk`, `df -h`) y las de las VM con `VBoxManage`.
+
 | Máquina | Sistema y edición | CPU virtuales | RAM | Disco(s) | Espacio libre | Adaptadores |
 |---|---|---|---|---|---|---|
-| Host | | | | | | |
+| Host (Linux Mint) | | | | | | Adaptadores del host y de VirtualBox |
 | SERCOM (MikroTik) | | | | | | WAN NAT + LAN interna |
 | DC01 | | | | | | LAN interna |
 | CLIWIN01 (hoy `PC-COM-01`) | | | | | | LAN interna |

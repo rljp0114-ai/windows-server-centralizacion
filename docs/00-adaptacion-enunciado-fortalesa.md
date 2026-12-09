@@ -16,7 +16,7 @@ Se toma XX = 34 como puesto del alumno (dato por confirmar, apartado 6). Red `19
 
 | Equipo | Sistema y función | IP nueva | Situación anterior |
 |---|---|---|---|
-| SERCOM | Servidor de comunicaciones, sistema a elegir | 192.168.34.1 | VM MikroTik con IP .3 |
+| SERCOM | Servidor de comunicaciones, sistema a elegir; WAN en NAT y LAN interna | 192.168.34.1 | VM MikroTik con IP .3; se cambia a .1 (ver apartado 6) |
 | DC01 | Windows Server 2025, AD DS y DNS | 192.168.34.11 | 192.168.34.21 |
 | DC02 (fase 3) | Windows Server 2025 **Server Core**, AD DS y DNS | 192.168.34.12 | previsto .22 |
 | SERNAS | TrueNAS | 192.168.34.21 | sin IP en el diseño anterior |
@@ -61,8 +61,8 @@ Los documentos de la fase 2 ya escritos describen el dominio `asirlab.lan`; se m
 ## 6. Decisiones y preguntas abiertas
 
 - Confirmar que el puesto es **34**.
-- Qué se usa como **SERCOM**: la VM MikroTik actual con IP .1, u otro sistema. Su configuración de red la facilita o revisa el profesorado.
-- Qué DNS usar **antes** del dominio (lo indica el profesorado).
+- Qué máquina hace de **SERCOM**. Se cambia la IP de la VM MikroTik, y se ha indicado también `PC-COM-01` como SERCOM; si lo es `PC-COM-01`, hace falta otra VM Windows 11 Pro para CLIWIN01. SERCOM debe tener WAN en NAT y LAN interna, y su encaminamiento lo facilita o revisa el profesorado.
+- Qué DNS usar **antes** del dominio: sin determinar, lo indica el profesorado.
 - Confirmar con el profesorado que se puede rehacer el dominio antes de continuar, dado que se había promocionado con otro nombre.
 - Confirmar que la recuperación del directorio con copia de seguridad ya no se exige.
 
@@ -71,3 +71,18 @@ Los documentos de la fase 2 ya escritos describen el dominio `asirlab.lan`; se m
 - «Fortalesa digital · Dominios, accesos y seguridad», práctica formativa individual, CIP FP Batoi, curso 2026-2027. Documento del profesorado, consultado el 2026-12-09 (sin URL pública).
 
 **Uso de IA:** se ha utilizado la IA para fines de documentación.
+
+## 8. Modo de trabajo adaptado
+
+El método de trabajo anterior (guion de seis apartados) se sustituye por el cuaderno de trabajo que pide el enunciado. La plantilla `docs/_plantilla.md` y el apartado «Modo de trabajo» del `README.md` recogen la nueva estructura.
+
+| Antes | Ahora |
+|---|---|
+| Guion fijo de seis apartados por entrega | Plantilla de cuaderno: necesidad, investigación (qué es, para qué, dependencias, riesgo, verificar, deshacer), registro de cambios, pruebas, retorno, autoevaluación, estado y fuentes |
+| Estados ejecutado, simulado y pendiente | Comprobado, solo investigado y pendiente |
+| Documento por entrega | Un documento por tarea o grupo de tareas dentro de cada fase |
+| Se pedían entregas | No hay entregas parciales ni nota; el cuaderno sirve para aprender, diagnosticar y recibir orientación |
+| — | Se anota el valor anterior antes de cada cambio y se prueba con sesiones nuevas de usuario estándar |
+| — | Las dudas y los avisos del asistente se contrastan con el profesorado antes de seguir |
+
+Se mantienen las reglas del repositorio público (sin contraseñas, claves ni datos reales, con identificadores ocultos), los nombres `AAAA-MM-DD_tema` para las evidencias, el registro formal y la declaración de uso de IA.

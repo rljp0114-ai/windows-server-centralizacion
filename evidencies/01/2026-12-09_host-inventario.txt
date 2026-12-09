@@ -1,0 +1,31 @@
+# Consulta del host (Linux Mint). Salida transcrita; identificadores de VM y nombre del equipo omitidos.
+$ lsb_release -a
+Distributor ID: Linuxmint
+Description:    Linux Mint 22.3
+Release:        22.3
+Codename:       zena
+$ lscpu | grep -E 'Model name|^CPU\(s\)'
+CPU(s):                 8
+$ free -h
+              total   usado   libre   compartido   búf/caché   disponible
+Mem:           14Gi   3,8Gi   6,0Gi        48Mi       5,1Gi         10Gi
+Inter:         11Gi      0B    11Gi
+$ lsblk -o NAME,SIZE,TYPE,MOUNTPOINT
+sda          931,5G disk
+ sda1          509M part /boot/efi
+ sda2        122,6G part /
+ sda3        808,4G part /home
+zram0          3,6G disk [SWAP]
+nvme0n1      447,1G disk
+ nvme0n1p1     200M part
+ nvme0n1p2      16M part
+ nvme0n1p3     446G part
+ nvme0n1p4     900M part
+$ df -h (solo particiones de datos)
+/dev/sda2   121G   32G   84G   28% /
+/dev/sda3   795G  282G  473G   38% /home
+$ VBoxManage --version
+7.0.20r163906
+$ VBoxManage list vms (nombres)
+"Debian 13.1", "W11", "Mikrotik", "TrueNAS", "Windows Server 2025", "Windows11 Cliente",
+"Debian 13.1 - Cliente al dominio", "DC01", "CLIWIN01", "CLIWIN02", "ISO-Linux-rosas", "GNS3 VM"

@@ -1,0 +1,6 @@
+# VBoxManage showvminfo <VM> --machinereadable | grep -E '^(cpus|memory|nic[0-9]|cableconnected|...)'
+# Salida transcrita. No se ha consultado todavía el nombre de la red interna ni los discos.
+Mikrotik : memory=256  cpus=1  nic1="bridged"  nic2="intnet"  (cable conectado en nic1 y nic2)
+DC01     : memory=4096 cpus=2  nic1="intnet"   (resto none)
+CLIWIN01 : memory=4096 cpus=2  nic1="intnet"   (resto none)
+CLIWIN02 : memory=4096 cpus=2  nic1="intnet"   (resto none)

@@ -20,7 +20,7 @@ El host es Linux Mint con VirtualBox. Las consultas del host se hacen con herram
 | Máquina | Sistema y edición | CPU virtuales | RAM | Disco(s) | Espacio libre | Adaptadores |
 |---|---|---|---|---|---|---|
 | Host | Linux Mint 22.3 (Zena), VirtualBox 7.0.20 | 8 CPU lógicas | 14 GiB (10 GiB disponibles en la consulta) | `sda` 931,5 GB (`/` 122,6 GB y `/home` 808,4 GB) y `nvme0n1` 447,1 GB sin montar | `/` 84 GB y `/home` 473 GB | Sin consultar |
-| SERCOM (VM `Mikrotik`) | RouterOS, versión sin consultar | 1 | 256 MB | 2 GB | Sin consultar | nic1 en NAT (antes en modo puente) y nic2 en red interna |
+| SERCOM (VM de la CHR importada; la VM `Mikrotik` antigua queda apagada) | RouterOS CHR, licencia `free`; versión sin consultar | Sin consultar | Sin consultar | Sin consultar | Sin consultar | nic1 en NAT y nic2 en red interna, según lo configurado (sin consultar con `VBoxManage`) |
 | DC01 | Windows Server 2025 Standard Evaluation, Desktop Experience | 2 | 4096 MB | 40 GB | Sin consultar | nic1 en red interna |
 | CLIWIN01 (VM `CLIWIN01`; nombre de Windows hoy `PC-COM-01`) | Windows 11 Pro | 2 | 4096 MB | 64 GB | Sin consultar | nic1 en red interna |
 | CLIWIN02 (VM `CLIWIN02`; nombre de Windows hoy `PC-ADM-01`) | Windows 11 Pro | 2 | 4096 MB | 64 GB | Sin consultar | nic1 en red interna |
@@ -36,13 +36,15 @@ Otras VM registradas en VirtualBox que no figuran en el enunciado: `W11`, `Windo
 
 | Fecha | Equipo | Valor anterior | Cambio | Resultado |
 |---|---|---|---|---|
-| 2026-12-09 | SERCOM (`Mikrotik`) | Adaptador 1 en modo puente | Adaptador 1 en NAT | Correcto: `ether1` obtiene `10.0.2.15/24` por DHCP y `ping 1.1.1.1` recibe 12 de 12 respuestas (`evidencies/01/2026-12-09_vm-adaptadores.txt`) |
+| 2026-12-09 | SERCOM (VM `Mikrotik` antigua) | Adaptador 1 en modo puente | Adaptador 1 en NAT | Correcto: `ether1` obtiene `10.0.2.15/24` por DHCP y `ping 1.1.1.1` recibe 12 de 12 respuestas (`evidencies/01/2026-12-09_vm-adaptadores.txt`) |
+
+| 2026-12-09 | SERCOM (CHR nueva) | VM sin configurar | Nombre `SERCOM`, `192.168.34.1/24` en `ether2` y regla NAT por `ether1` | Correcto en SERCOM: `ping 1.1.1.1` responde (`evidencies/01/2026-12-09_sercom-chr.txt`); falta probar desde la LAN |
 
 ### 3.3 Nombres e IP
 
 | Equipo | Valor anterior | Valor objetivo | Resultado real | Evidencia |
 |---|---|---|---|---|
-| SERCOM | IP .3 | 192.168.34.1 | | |
+| SERCOM | IP .3 (VM antigua) | 192.168.34.1 | `192.168.34.1/24` en `ether2` de la CHR nueva, configurada | `evidencies/01/2026-12-09_sercom-chr.txt` |
 | DC01 | IP .21, puerta .3 | 192.168.34.11, puerta .1 | | |
 | CLIWIN01 | `PC-COM-01` | `CLIWIN01`, 192.168.34.101 | | |
 | CLIWIN02 | `PC-ADM-01` | `CLIWIN02`, 192.168.34.102 | | |

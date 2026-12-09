@@ -1,0 +1,12 @@
+# SERCOM: RouterOS CHR importada desde OVA. Consola de la VM, 2026-12-09 hacia las 18:40. Identificador de licencia omitido.
+Mensaje de registro al arrancar: «router was rebooted without proper shutdown»
+[admin@CHR] > /system license print
+  level: free
+[admin@CHR] > /system identity set name=SERCOM
+[admin@SERCOM] > /ip address add address=192.168.34.1/24 interface=ether2 comment="LAN Lab"
+   (un primer intento con el nombre de interfaz mal escrito fue rechazado: «input does not match any value of interface»)
+[admin@SERCOM] > /ip firewall nat add chain=srcnat out-interface=ether1 action=masquerade
+[admin@SERCOM] > /ping 1.1.1.1
+   7 respuestas, TTL 254, tiempos de unos 0,8 a 1,2 ms
+# Resultado: SERCOM tiene la IP 192.168.34.1/24 en ether2, NAT por ether1 y salida a Internet.
+# Sin comprobar todavía: accesibilidad de SERCOM desde un equipo de la LAN, y que el adaptador 2 esté en la red interna asir_lab.

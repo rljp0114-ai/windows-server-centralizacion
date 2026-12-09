@@ -4,3 +4,7 @@ Mikrotik : memory=256  cpus=1  nic1="bridged"  nic2="intnet"  (cable conectado e
 DC01     : memory=4096 cpus=2  nic1="intnet"   (resto none)
 CLIWIN01 : memory=4096 cpus=2  nic1="intnet"   (resto none)
 CLIWIN02 : memory=4096 cpus=2  nic1="intnet"   (resto none)
+TrueNAS  : memory=3072 cpus=2  nic1="intnet"  nic2="hostonly"  nic3="hostonly"  (cables conectados); discos IDE 0-0 e IDE 0-1
+# Discos (rutas del host omitidas): DC01, CLIWIN01, CLIWIN02 y Mikrotik muestran un único disco cuyo fichero activo es una imagen de instantánea
+# (carpeta Snapshots de la VM). Ese fichero no indica la capacidad del disco; falta consultar la capacidad base.
+# Nombre de la red interna indicado por el alumno: asir_lab

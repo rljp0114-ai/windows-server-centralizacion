@@ -24,11 +24,11 @@ El host es Linux Mint con VirtualBox. Las consultas del host se hacen con herram
 | DC01 | Windows Server 2025 Standard Evaluation, Desktop Experience | 2 | 4096 MB | Sin consultar | Sin consultar | nic1 en red interna |
 | CLIWIN01 (VM `CLIWIN01`; nombre de Windows hoy `PC-COM-01`) | Windows 11 Pro | 2 | 4096 MB | Sin consultar | Sin consultar | nic1 en red interna |
 | CLIWIN02 (VM `CLIWIN02`; nombre de Windows hoy `PC-ADM-01`) | Windows 11 Pro | 2 | 4096 MB | Sin consultar | Sin consultar | nic1 en red interna |
-| SERNAS (VM `TrueNAS`, existe) | TrueNAS, versión sin consultar | Sin consultar | Sin consultar | Sin consultar | Sin consultar | Sin consultar |
-| CLILIN01 (VM `Debian 13.1` o `Debian 13.1 - Cliente al dominio`, por confirmar) | Debian 13.1 | Sin consultar | Sin consultar | Sin consultar | Sin consultar | Sin consultar |
+| SERNAS (VM `TrueNAS`, existe) | TrueNAS, versión sin consultar | 2 | 3072 MB | Dos discos IDE; capacidad sin consultar | Sin consultar | nic1 en red interna; nic2 y nic3 en solo anfitrión |
+| CLILIN01 (VM nueva, a instalar) | Debian con escritorio | A decidir | A decidir | A decidir | — | Red interna |
 | DC02 (fase 3, a crear) | Windows Server 2025 Server Core | | | | | LAN interna |
 
-Evidencias: `evidencies/01/2026-12-09_host-inventario.txt` y `evidencies/01/2026-12-09_vm-adaptadores.txt`. La consulta con `VBoxManage` no devolvió los discos, porque el filtro no coincidía con el nombre de sus líneas; no se ha consultado el tamaño de los discos virtuales ni el nombre de la red interna de cada VM.
+Evidencias: `evidencies/01/2026-12-09_host-inventario.txt` y `evidencies/01/2026-12-09_vm-adaptadores.txt`. El fichero de disco activo de DC01, CLIWIN01, CLIWIN02 y `Mikrotik` es una imagen de instantánea, que no indica la capacidad del disco; la capacidad base se consulta con `VBoxManage list hdds`. La red interna se llama `asir_lab`.
 
 Otras VM registradas en VirtualBox que no figuran en el enunciado: `W11`, `Windows Server 2025`, `Windows11 Cliente`, `ISO-Linux-rosas` y `GNS3 VM`. Ocupan disco, pero no RAM mientras estén apagadas.
 
@@ -44,6 +44,8 @@ Otras VM registradas en VirtualBox que no figuran en el enunciado: `W11`, `Windo
 ## 4. Pruebas positivas y negativas, incidencias
 
 **Adaptadores.** DC01, CLIWIN01 y CLIWIN02 solo tienen un adaptador en red interna, como pide el enunciado. La VM `Mikrotik` tiene dos, pero el de salida (nic1) está en modo puente y el enunciado indica una interfaz WAN en modo NAT de la plataforma de virtualización. En modo puente la VM queda en la red física del host, no en la red NAT de VirtualBox. Es una diferencia con el enunciado que se consulta con el profesorado, que facilita o revisa SERCOM; no se cambia por cuenta propia.
+
+**TrueNAS.** La VM tiene 3072 MB de RAM. La guía oficial de hardware de TrueNAS Community Edition indica un mínimo de 8 GB de memoria, y la guía de SCALE recomienda añadir 2 GB para la caché de Winbind cuando se integra con directorios. Además, nic2 y nic3 están en modo solo anfitrión, y el enunciado indica que las VM distintas de SERCOM se conectan solo a la LAN interna. Estas dos cuestiones se tienen en cuenta en la comparación entre SERNAS y DC01 de la fase 3.
 
 
 Pendiente: acceso a Internet desde cada equipo, acceso a SERNAS cuando exista, y prueba de desconectar y reconectar el adaptador de CLIWIN01.
@@ -67,6 +69,11 @@ Pendiente hasta cerrar la fase.
 
 ## 8. Fuentes oficiales y uso de IA
 
-Pendiente de completar con las fuentes consultadas.
+| Fuente | URL | Versión | Fecha de consulta |
+|---|---|---|---|
+| TrueNAS Documentation Hub, «Hardware Guide» (requisitos mínimos de TrueNAS Community Edition) | https://www.truenas.com/docs/nightly/gettingstarted/tnhardwareguide/ | Documentación «nightly» | 2026-12-09 |
+| TrueNAS Documentation Hub, «SCALE Hardware Guide» (RAM adicional para servicios de directorio) | https://www.truenas.com/docs/scale/gettingstarted/tnhardwareguide | SCALE | 2026-12-09 |
+
+Solo se consultó el requisito de RAM; la versión de TrueNAS instalada en la VM no se ha consultado, por lo que no está comprobado a qué edición de la guía corresponde.
 
 Uso de IA: se ha utilizado la IA para fines de documentación.

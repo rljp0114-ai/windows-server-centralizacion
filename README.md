@@ -4,6 +4,8 @@ Proyecto individual de ASIX (CIP FP Batoi · Alcoi). Transformar el Windows Serv
 
 > Todos los datos son ficticios. Entorno: máquinas virtuales.
 
+> **Enunciado vigente (9/12/2026): «Fortalesa digital».** Nombres, red y dominio cambian respecto a «Naix un sistema». Ver `docs/00-adaptacion-enunciado-fortalesa.md`; hasta completar la adaptación, los documentos `01-*` y `02-*` describen el diseño anterior (`asirlab.lan`).
+
 ## Estado de las entregas
 
 | Entrega | Reto | Estado |

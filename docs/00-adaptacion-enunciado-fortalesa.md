@@ -16,7 +16,7 @@ Se toma XX = 34 como puesto del alumno (dato por confirmar, apartado 6). Red `19
 
 | Equipo | Sistema y función | IP nueva | Situación anterior |
 |---|---|---|---|
-| SERCOM | Servidor de comunicaciones, sistema a elegir; WAN en NAT y LAN interna | 192.168.34.1 | VM MikroTik con IP .3; se cambia a .1 (ver apartado 6) |
+| SERCOM | Servidor de comunicaciones, sistema a elegir; WAN en NAT y LAN interna | 192.168.34.1 | VM MikroTik con IP .3; se cambia a .1 y actúa como SERCOM |
 | DC01 | Windows Server 2025, AD DS y DNS | 192.168.34.11 | 192.168.34.21 |
 | DC02 (fase 3) | Windows Server 2025 **Server Core**, AD DS y DNS | 192.168.34.12 | previsto .22 |
 | SERNAS | TrueNAS | 192.168.34.21 | sin IP en el diseño anterior |
@@ -61,7 +61,7 @@ Los documentos de la fase 2 ya escritos describen el dominio `asirlab.lan`; se m
 ## 6. Decisiones y preguntas abiertas
 
 - Confirmar que el puesto es **34**.
-- Qué máquina hace de **SERCOM**. Se cambia la IP de la VM MikroTik, y se ha indicado también `PC-COM-01` como SERCOM; si lo es `PC-COM-01`, hace falta otra VM Windows 11 Pro para CLIWIN01. SERCOM debe tener WAN en NAT y LAN interna, y su encaminamiento lo facilita o revisa el profesorado.
+- ~~Qué máquina hace de SERCOM~~ Resuelto el 2026-12-09: SERCOM es la VM MikroTik con IP .1; `PC-COM-01` pasa a ser CLIWIN01 y `PC-ADM-01` pasa a ser CLIWIN02. Su encaminamiento lo facilita o revisa el profesorado.
 - Qué DNS usar **antes** del dominio: sin determinar, lo indica el profesorado.
 - Confirmar con el profesorado que se puede rehacer el dominio antes de continuar, dado que se había promocionado con otro nombre.
 - Confirmar que la recuperación del directorio con copia de seguridad ya no se exige.

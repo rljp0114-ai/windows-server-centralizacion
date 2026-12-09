@@ -23,7 +23,7 @@ Puesto 34. Red `192.168.34.0/24`, puerta `192.168.34.1`, dominio `asix34.local`,
 
 | Equipo | Rol según el enunciado | IP objetivo | Situación actual del laboratorio |
 |---|---|---|---|
-| SERCOM | Servidor de comunicaciones (WAN NAT + LAN) | 192.168.34.1 | Por definir: VM MikroTik (hoy .3) cuya IP se cambia; ver `docs/00-adaptacion-enunciado-fortalesa.md` |
+| SERCOM | Servidor de comunicaciones (WAN NAT + LAN) | 192.168.34.1 | VM MikroTik (hoy .3); se le cambia la IP a .1 |
 | DC01 | Windows Server 2025, AD DS y DNS | 192.168.34.11 | Hoy .21 y promovido a `asirlab.lan`; se rehace |
 | DC02 | Windows Server 2025 Server Core (fase 3) | 192.168.34.12 | No creado |
 | SERNAS | TrueNAS | 192.168.34.21 | No creado |

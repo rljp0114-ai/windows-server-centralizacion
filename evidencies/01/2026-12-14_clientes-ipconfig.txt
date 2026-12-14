@@ -18,3 +18,7 @@ SERCOM: /ping 192.168.34.101 count=3 -> 3 enviados, 0 recibidos (100 % perdidos)
 CLIWIN01: ping 192.168.34.1 -> 4 enviados, 4 recibidos, TTL=64, tiempos de 242 a 353 ms (media 295 ms)
 CLIWIN01: Get-NetNeighbor -IPAddress 192.168.34.1 -> dirección física coincide con la de ether2 de SERCOM; estado Probe
 CLIWIN01: Test-Connection 1.1.1.1 -> error «falta de recursos» (PingException); sin repetir con ping clásico todavía
+
+# 2026-12-14 10:14, con SERCOM reinstalada desde la imagen del centro
+CLIWIN01 y CLIWIN02: ping 192.168.34.1 -> 4 enviados, 4 recibidos, tiempo < 1 ms, TTL=64
+CLIWIN01 y CLIWIN02: ping 1.1.1.1 -> 100 % perdidos; ping example.com -> no se encuentra el host

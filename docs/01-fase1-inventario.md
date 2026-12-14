@@ -20,7 +20,7 @@ El host es Linux Mint con VirtualBox. Las consultas del host se hacen con herram
 | Máquina | Sistema y edición | CPU virtuales | RAM | Disco(s) | Espacio libre | Adaptadores |
 |---|---|---|---|---|---|---|
 | Host | Linux Mint 22.3 (Zena), VirtualBox 7.0.20 | 8 CPU lógicas | 14 GiB (10 GiB disponibles en la consulta) | `sda` 931,5 GB (`/` 122,6 GB y `/home` 808,4 GB) y `nvme0n1` 447,1 GB sin montar | `/` 84 GB y `/home` 473 GB | Sin consultar |
-| SERCOM (VM `Mikrotik ISO-FHW`, la CHR importada; la VM `Mikrotik` antigua queda apagada) | RouterOS CHR, licencia `free`; versión sin consultar | Sin consultar | Sin consultar | Sin consultar | Sin consultar | nic1 en NAT y nic2 en la red interna `asir_lab` (consultado con `VBoxManage` el 2026-12-14) |
+| SERCOM (VM `Mikrotik ISO-FHW`, la CHR importada; la VM `Mikrotik` antigua queda apagada) | RouterOS CHR 7.24.7 (long-term), licencia `free` | 1 | 1024 MiB | 89,2 MiB (según RouterOS) | 69,1 MiB libres (según RouterOS) | nic1 en NAT y nic2 en la red interna `asir_lab` (consultado con `VBoxManage` el 2026-12-14) |
 | DC01 | Windows Server 2025 Standard Evaluation, Desktop Experience | 2 | 4096 MB | 40 GB | Sin consultar | nic1 en red interna |
 | CLIWIN01 (VM `CLIWIN01`; nombre de Windows hoy `PC-COM-01`) | Windows 11 Pro | 2 | 4096 MB | 64 GB | Sin consultar | nic1 en red interna |
 | CLIWIN02 (VM `CLIWIN02`; nombre de Windows hoy `PC-ADM-01`) | Windows 11 Pro | 2 | 4096 MB | 64 GB | Sin consultar | nic1 en red interna |
@@ -62,7 +62,7 @@ Pendiente: acceso a Internet desde cada equipo, acceso a SERNAS cuando exista, y
 
 **Conectividad entre los clientes y SERCOM (2026-12-14).** Se informó de que los pings a SERCOM fallaban. Con `VBoxManage` se comprobó que SERCOM (adaptador 2) y los dos clientes (adaptador 1) están en la red interna `asir_lab` con el cable conectado. Desde CLIWIN01, `ping 192.168.34.1` recibe 4 de 4 respuestas y la tabla de vecinos resuelve la dirección física de `ether2` de SERCOM. En sentido contrario, `/ping 192.168.34.101` desde SERCOM da 100 % de pérdidas. La causa más probable es el Tallafoc de Windows, que por defecto descarta el eco ICMP entrante; no se ha verificado habilitando temporalmente esa regla, y el enunciado fija la entrada por defecto en bloquear en la GPO de tallafoc de la fase 3. Por tanto, una prueba hacia un cliente desde SERCOM no sirve para comprobar la red.
 
-Dos observaciones sin resolver: los tiempos de ida y vuelta a SERCOM son de 242 a 353 ms, muy altos para una red interna virtual, y desde CLIWIN01 `Test-Connection 1.1.1.1` devolvió un error de recursos. Falta repetir la prueba con `ping 1.1.1.1` y con `ping example.com`, y probar desde CLIWIN02.
+Nuevas pruebas del mismo día desde CLIWIN01: `ping 192.168.34.1` recibe 1 de 2 respuestas (366 ms) y, en otra serie, 3 de 4 (172 a 258 ms); `ping 1.1.1.1` pierde el 100 %; `ping example.com` resuelve el nombre pero la solicitud agota el tiempo. El enlace entre CLIWIN01 y SERCOM es, por tanto, intermitente y lento, mientras que SERCOM sí alcanza Internet por su lado NAT. En SERCOM, `/system resource print` muestra RouterOS 7.24.7, 1 CPU al 0 % de carga, 1024 MiB de RAM con 799 MiB libres: los recursos que ve la propia VM no están agotados. No se ha descartado que la causa esté en el planificador del anfitrión, en el tipo de adaptador de red o en el propio CLIWIN01. Se comprueba con pruebas desde CLIWIN02, el tipo de adaptador y el uso de memoria y de las VM encendidas en el anfitrión.
 
 ## 5. Procedimiento de retorno, riesgos y limitaciones pendientes
 

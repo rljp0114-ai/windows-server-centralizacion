@@ -1,0 +1,14 @@
+# SERCOM (VM «Mikrotik ISO-FHW»), 2026-12-14 09:50. Salida transcrita de /system resource print; sin identificadores.
+uptime: 31m50s
+version: 7.24.7 (long-term)
+build-time: 2026-11-19
+free-memory: 799.3MiB
+total-memory: 1024.0MiB
+cpu-count: 1   cpu-frequency: 2995MHz   cpu-load: 0%
+total-hdd-space: 89.2MiB   free-hdd-space: 69.1MiB
+architecture-name: x86_64   board-name: CHR innotek GmbH VirtualBox
+
+# CLIWIN01, 2026-12-14 09:49: ping 192.168.34.1
+  primera serie: 2 enviados, 1 recibido (366 ms); segunda serie: 4 enviados, 3 recibidos, 172-258 ms (media 214 ms)
+# CLIWIN01: ping 1.1.1.1 -> 2 enviados, 0 recibidos (100 % perdidos)
+# CLIWIN01: ping example.com -> el nombre se resuelve; la solicitud agota el tiempo de espera

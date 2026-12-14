@@ -7,3 +7,14 @@ CLIWIN01  : IPv4 192.168.34.101/24, puerta 192.168.34.1, DNS 1.1.1.1 (provisiona
 CLIWIN02  : IPv4 192.168.34.102/24, puerta 192.168.34.1, DNS 1.1.1.1 (provisional), DHCP no
 # El aviso del indicador de PowerShell sigue mostrando la ruta C:\Users\PC-COM-01: es el nombre del perfil de usuario, que no cambia al renombrar el equipo.
 # Incidencia: los pings a 192.168.34.1 (SERCOM) fallan desde los clientes.
+
+# 2026-12-14 09:45 Conectividad entre los clientes y SERCOM
+VBoxManage showvminfo (nombres de VM: CLIWIN01, CLIWIN02, «Mikrotik ISO-FHW» = SERCOM; identificadores omitidos)
+  CLIWIN01 : adaptador 1 = red interna «asir_lab», cable conectado
+  CLIWIN02 : adaptador 1 = red interna «asir_lab», cable conectado
+  SERCOM   : adaptador 1 = NAT; adaptador 2 = red interna «asir_lab»; cables conectados
+SERCOM: /interface print -> ether1 y ether2 en estado R (running); /ip address print -> 192.168.34.1/24 en ether2 y 10.0.2.15/24 (dinámica) en ether1
+SERCOM: /ping 192.168.34.101 count=3 -> 3 enviados, 0 recibidos (100 % perdidos)
+CLIWIN01: ping 192.168.34.1 -> 4 enviados, 4 recibidos, TTL=64, tiempos de 242 a 353 ms (media 295 ms)
+CLIWIN01: Get-NetNeighbor -IPAddress 192.168.34.1 -> dirección física coincide con la de ether2 de SERCOM; estado Probe
+CLIWIN01: Test-Connection 1.1.1.1 -> error «falta de recursos» (PingException); sin repetir con ping clásico todavía

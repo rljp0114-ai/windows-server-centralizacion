@@ -1,6 +1,6 @@
 # Adaptación al enunciado «Fortalesa digital»
 
-> Estado: **análisis completado, adaptación pendiente de las decisiones del apartado 6** · Fecha: 2026-12-09
+> Estado: **red, dominio y máquinas ajustados el 2026-12-14**; las OU, los grupos y la política de cuenta se ajustan al llegar a cada tarea · Fecha: 2026-12-09
 > Origen: práctica formativa individual «Fortalesa digital · Dominios, accesos y seguridad», CIP FP Batoi, curso 2026-2027 (documento facilitado por el profesorado, 28 páginas). El documento no se incluye en el repositorio.
 
 ## 1. Qué cambia en el planteamiento

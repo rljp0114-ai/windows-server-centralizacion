@@ -1,0 +1,13 @@
+# Consulta del 2026-12-14 09:52 en un anfitrión Linux Mint (identificadores omitidos)
+$ free -h
+              total   usado   libre   compartido   búf/caché   disponible
+Mem:           30Gi    13Gi    12Gi        998Mi       5,5Gi         16Gi
+Inter:         15Gi       0B    15Gi
+$ VBoxManage list runningvms
+CLIWIN01, CLIWIN02, «Mikrotik ISO-FHW» (SERCOM)
+$ uptime
+09:52:48 up 1:43, 1 usuario, carga media 1,06 / 1,36 / 1,42
+$ VBoxManage showvminfo "Mikrotik ISO-FHW" --machinereadable | grep -E '^nictype'
+nictype1="82540EM"   nictype2="82540EM"   (Intel PRO/1000 MT Desktop, igual que los clientes)
+# CLIWIN01: Test-Connection 192.168.34.1 -> error «falta de recursos» (dos veces)
+# CLIWIN01: ping 192.168.34.1 -> 4 enviados, 2 recibidos (124 y 247 ms), 50 % perdidos

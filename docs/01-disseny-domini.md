@@ -151,7 +151,11 @@ Un controlador con varias interfaces ("multihomed") puede registrar en el DNS di
 
 ### 2.8 Roles de cada VM y recursos
 
-**Equipo anfitrión (inventario del 2026-12-09, `docs/01-fase1-inventario.md`):** Linux Mint 22.3 con VirtualBox 7.0.20, 8 CPU lógicas, 14 GiB de RAM (10 GiB disponibles en la consulta) y 473 GB libres en la partición donde se guardan las máquinas virtuales. Los datos del equipo de casa y del portátil de clase que figuraban en versiones anteriores de este apartado se sustituyen por este inventario.
+**Equipos anfitriones (`docs/01-fase1-inventario.md`):** se trabaja con dos equipos con Linux Mint y VirtualBox.
+- **Equipo de casa** (consulta del 2026-12-09): 8 CPU lógicas, 14 GiB de RAM (10 GiB disponibles en la consulta) y 473 GB libres donde se guardan las máquinas virtuales. Coincide con el AMD Ryzen 5 3400G con 16 GB que se indicó en versiones anteriores de este apartado.
+- **Portátil de clase** (consulta del 2026-12-14): 30 GiB de RAM (16 GiB disponibles con tres VM encendidas). Antes se describió como ASUS ExpertBook B3605CCA, Intel Core Ultra 5 125H y 32 GB; falta consultar `lscpu` y el espacio en disco.
+
+Los cálculos de este apartado toman como referencia el equipo más limitado (el de casa).
 
 **Mínimos oficiales de referencia:**
 - Windows Server 2025 con Desktop Experience: 2 GB de RAM como mínimo y 4 GB recomendados; 32 GB de disco como mínimo absoluto.
@@ -171,7 +175,7 @@ Un controlador con varias interfaces ("multihomed") puede registrar en el DNS di
 **Valoración de recursos:**
 - DC01 y los dos clientes Windows 11 ya cumplen el mínimo recomendado de su sistema.
 - SERNAS tiene 3 GB de RAM y la guía de TrueNAS indica 8 GB como mínimo: no cumple. Esto cuenta en la comparación entre SERNAS y DC01 de la Entrega 3.
-- Con 10 GiB disponibles en el anfitrión, la suma de DC01 (4 GB), un cliente (4 GB), DC02 Server Core (unos 2 GB) y SERCOM deja muy poco margen. Si no caben a la vez las máquinas de una prueba, se acordará un plan de ejecución con el profesorado, como indica el enunciado, y se anotará como N/C lo que no se pueda ejecutar.
+- En el equipo de casa, con 10 GiB disponibles, la suma de DC01 (4 GB), un cliente (4 GB), DC02 Server Core (unos 2 GB) y SERCOM deja muy poco margen. Si no caben a la vez las máquinas de una prueba, se acordará un plan de ejecución con el profesorado, como indica el enunciado, y se anotará como N/C lo que no se pueda ejecutar.
 - Espacio en disco: la suma de las capacidades máximas de las VM del laboratorio (230 GB, sin DC02) cabe en los 473 GB libres.
 - Se estimaba antes memoria simultánea por fase; con el inventario nuevo esas cifras se repetirán cuando estén definidos DC02, CLILIN01 y SERCOM.
 

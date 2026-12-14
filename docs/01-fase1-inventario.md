@@ -65,7 +65,7 @@ Pendiente: acceso a Internet desde cada equipo, acceso a SERNAS cuando exista, y
 
 Nuevas pruebas del mismo día desde CLIWIN01: `ping 192.168.34.1` recibe 1 de 2 respuestas (366 ms) y, en otra serie, 3 de 4 (172 a 258 ms); en una tercera, hecha desde CLIWIN02, 2 de 4 (124 y 247 ms). Los dos clientes pierden, por tanto, paquetes hacia SERCOM. `ping 1.1.1.1` pierde el 100 %; `ping example.com` resuelve el nombre pero la solicitud agota el tiempo; `Test-Connection` devuelve un error de recursos incluso hacia `192.168.34.1`. El enlace entre CLIWIN01 y SERCOM es, por tanto, intermitente y lento, mientras que SERCOM sí alcanza Internet por su lado NAT.
 
-Causas descartadas el 2026-12-14: los recursos de SERCOM (1 CPU al 0 % de carga y 799 MiB libres de 1024 MiB); la memoria del anfitrión (el equipo de esa prueba tiene 30 GiB, 16 GiB disponibles y el swap sin usar, con solo tres VM encendidas: CLIWIN01, CLIWIN02 y SERCOM); y el tipo de adaptador (SERCOM usa el mismo, Intel PRO/1000 MT Desktop, que los clientes). Pendiente de comprobar: las estadísticas de `ether2` en SERCOM, el límite de ejecución de CPU de la VM y, como prueba, otro tipo de adaptador.
+Causas descartadas el 2026-12-14: los recursos de SERCOM (1 CPU al 0 % de carga y 799 MiB libres de 1024 MiB); la memoria del anfitrión (el equipo de esa prueba tiene 30 GiB, 16 GiB disponibles y el swap sin usar, con solo tres VM encendidas: CLIWIN01, CLIWIN02 y SERCOM); y el tipo de adaptador (SERCOM usa el mismo, Intel PRO/1000 MT Desktop, que los clientes). Pruebas posteriores: `cpuexecutioncap` es 100 (la VM no está limitada). Las estadísticas de `ether2` en SERCOM (`evidencies/01/2026-12-14_sercom-interfaces.txt`) no muestran errores, pero sí descartes en la cola de transmisión (de 13 924 a 13 974 en tres lecturas seguidas), con unos 428 MB enviados hacia los clientes y solo 11 MB recibidos. **Causa probable:** la licencia `free` de la CHR limita la subida a 1 Mbps por interfaz y los clientes, al descargar (por ejemplo actualizaciones en segundo plano), saturan `ether2` en el sentido de SERCOM hacia ellos; la cola se llena y se pierden y retrasan paquetes, incluidos los pings. Falta confirmarlo con `/interface monitor-traffic ether2` (un valor cercano a 1 Mbps en transmisión) y pausando las descargas de los clientes.
 
 ## 5. Procedimiento de retorno, riesgos y limitaciones pendientes
 
@@ -84,6 +84,8 @@ Cada valor anterior se anota antes de cambiarlo y se recupera desde la consola l
 
 | Fuente | URL | Versión | Fecha de consulta |
 |---|---|---|---|
+| MikroTik, «CHR licensing» (niveles de licencia y prueba de 60 días) | https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr/chr-licensing/ | Documentación vigente | 2026-12-09 |
+| MikroTik, «License Levels» (límite del nivel free: 1 Mbps de subida por interfaz) | https://help.mikrotik.com/docs/x/1QEF | Documentación vigente | 2026-12-09 |
 | TrueNAS Documentation Hub, «Hardware Guide» (requisitos mínimos de TrueNAS Community Edition) | https://www.truenas.com/docs/nightly/gettingstarted/tnhardwareguide/ | Documentación «nightly» | 2026-12-09 |
 | TrueNAS Documentation Hub, «SCALE Hardware Guide» (RAM adicional para servicios de directorio) | https://www.truenas.com/docs/scale/gettingstarted/tnhardwareguide | SCALE | 2026-12-09 |
 

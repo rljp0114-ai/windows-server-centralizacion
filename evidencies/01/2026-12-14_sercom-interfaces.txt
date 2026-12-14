@@ -1,0 +1,10 @@
+# SERCOM, 2026-12-14 hacia las 09:56: /interface print stats (tres lecturas seguidas; transcrito)
+# columnas: RX-BYTE, TX-BYTE, RX-PACKET, TX-PACKET, RX-DROP, TX-DROP, TX-QUEUE-DROP, RX-ERROR, TX-ERROR
+lectura 1  ether1: 280 830 060  13 829 091  211 573  84 026  0 0 0 0 0
+           ether2:  10 928 471 428 355 088   83 245 188 385  0 0 13 924 0 0
+lectura 2  ether1: 281 724 374  13 864 645  212 227  84 257  0 0 0 0 0
+           ether2:  10 956 813 429 727 302   83 477 188 974  0 0 13 963 0 0
+lectura 3  ether1: 282 007 168  13 869 900  212 427  84 314  0 0 0 0 0
+           ether2:  10 962 142 430 161 250   83 535 189 153  0 0 13 974 0 0
+# Resultado: sin errores ni descartes de recepción; la cola de transmisión de ether2 (hacia los clientes) descarta paquetes y la cuenta crece entre lecturas.
+# VBoxManage (anfitrión): cpuexecutioncap=100, cpus=1, paravirtprovider=default.

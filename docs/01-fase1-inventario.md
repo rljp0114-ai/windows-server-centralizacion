@@ -46,8 +46,8 @@ Otras VM registradas en VirtualBox que no figuran en el enunciado: `W11`, `Windo
 |---|---|---|---|---|
 | SERCOM | IP .3 (VM antigua) | 192.168.34.1 | `192.168.34.1/24` en `ether2` de la CHR nueva, configurada | `evidencies/01/2026-12-09_sercom-chr.txt` |
 | DC01 | IP .21, puerta .3 | 192.168.34.11, puerta .1 | | |
-| CLIWIN01 | `PC-COM-01` | `CLIWIN01`, 192.168.34.101 | | |
-| CLIWIN02 | `PC-ADM-01` | `CLIWIN02`, 192.168.34.102 | | |
+| CLIWIN01 | `PC-COM-01`, `192.168.34.101`, puerta `192.168.34.1`, DNS `1.1.1.1` | `CLIWIN01`, `192.168.34.101`, puerta `192.168.34.1` | Nombre `CLIWIN01` tras reiniciar, IP y puerta correctas; DNS `1.1.1.1` provisional hasta que el profesorado indique el DNS | `evidencies/01/2026-12-14_clientes-ipconfig.txt` |
+| CLIWIN02 | `PC-ADM-01`, `192.168.34.102`, puerta `192.168.34.3`, DNS `1.1.1.1` | `CLIWIN02`, `192.168.34.102`, puerta `192.168.34.1` | Nombre `CLIWIN02` tras reiniciar, IP y puerta correctas; DNS `1.1.1.1` provisional | `evidencies/01/2026-12-14_clientes-ipconfig.txt` |
 
 ## 4. Pruebas positivas, negativas e incidencias
 
@@ -59,6 +59,8 @@ Otras VM registradas en VirtualBox que no figuran en el enunciado: `W11`, `Windo
 
 
 Pendiente: acceso a Internet desde cada equipo, acceso a SERNAS cuando exista, y prueba de desconectar y reconectar el adaptador de CLIWIN01.
+
+**Incidencia: los clientes no alcanzan a SERCOM (2026-12-14).** Con los nombres y las IP ya aplicados, `ping 192.168.34.1` falla desde los clientes. SERCOM sí sale a Internet por su interfaz WAN (apartado 3.2), de modo que el fallo está en la red interna entre SERCOM y los clientes. Causa sin determinar: se revisa en VirtualBox el nombre de la red interna de cada adaptador y el estado de `ether2` en SERCOM.
 
 ## 5. Procedimiento de retorno, riesgos y limitaciones pendientes
 

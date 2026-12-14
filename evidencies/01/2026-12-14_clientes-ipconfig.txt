@@ -1,0 +1,9 @@
+# ipconfig /all en los dos clientes, 2026-12-14 (campos relevantes transcritos de capturas)
+## Antes del cambio de nombre
+PC-COM-01 : IPv4 192.168.34.101/24, puerta 192.168.34.1, DNS 1.1.1.1, DHCP no
+PC-ADM-01 : IPv4 192.168.34.102/24, puerta 192.168.34.3, DNS 1.1.1.1, DHCP no
+## Después del cambio de nombre y de la puerta
+CLIWIN01  : IPv4 192.168.34.101/24, puerta 192.168.34.1, DNS 1.1.1.1 (provisional), DHCP no
+CLIWIN02  : IPv4 192.168.34.102/24, puerta 192.168.34.1, DNS 1.1.1.1 (provisional), DHCP no
+# El aviso del indicador de PowerShell sigue mostrando la ruta C:\Users\PC-COM-01: es el nombre del perfil de usuario, que no cambia al renombrar el equipo.
+# Incidencia: los pings a 192.168.34.1 (SERCOM) fallan desde los clientes.

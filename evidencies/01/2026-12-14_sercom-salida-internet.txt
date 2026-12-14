@@ -1,0 +1,32 @@
+Evidencia: salida a Internet con SERCOM (RouterOS CHR) - 2026-12-14, ~10:25-11:02
+Estado: ejecutado. Datos transcritos de capturas de pantalla; sin identificadores de licencia.
+
+[SERCOM] /ip address print
+  ether2  192.168.34.1/24  (LAN Lab)
+  ether1  10.0.2.15/24     (dinamica, DHCP)
+
+[SERCOM] /ip firewall nat print
+  0  chain=srcnat action=masquerade out-interface=ether1
+
+[SERCOM] /ip route print
+  DAd 0.0.0.0/0        gateway 10.0.2.2   distancia 1
+  DAc 10.0.2.0/24      ether1
+  DAc 192.168.34.0/24  ether2
+
+[SERCOM] /ping 1.1.1.1 count=3  -> 3 enviados, 0 recibidos (100 % perdidos)
+[SERCOM] ping a 192.168.34.101 y .102 -> 100 % perdidos (esperado: Windows bloquea el eco ICMP entrante)
+
+[CLIWIN01 / CLIWIN02] ping 192.168.34.1 -> 4/4 respuestas
+  CLIWIN01: <1 ms, <1 ms, 129 ms, 112 ms
+  CLIWIN02: 210 ms, 130 ms, 131 ms, 177 ms
+[Clientes] ping 1.1.1.1 -> 100 % perdidos; ping google.com -> nombre resuelto, sin respuesta ICMP
+
+[Cliente] nslookup example.com (servidor 1.1.1.1)
+  Respuesta no autoritativa: example.com -> 104.20.23.154 y 172.66.147.243
+  (primero aparecen avisos "DNS request timed out" antes de la respuesta)
+
+[Cliente] curl.exe -I https://example.com
+  HTTP/1.1 200 OK   (Date: Mon, 14 Dec 2026 10:02:38 GMT; Server: cloudflare)
+
+Conclusion: hay salida a Internet por DNS y HTTPS a traves de SERCOM. El ping ICMP hacia fuera no devuelve respuesta.
+Causa del ICMP: hipotesis sin comprobar (reenvio de ICMP del NAT de VirtualBox en el host de clase).

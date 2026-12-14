@@ -21,7 +21,7 @@ El host es Linux Mint con VirtualBox. Las consultas del host se hacen con herram
 |---|---|---|---|---|---|---|
 | Host A (consulta del 2026-12-09; por sus 8 CPU y 14 GiB coincide con el equipo de casa) | Linux Mint 22.3 (Zena), VirtualBox 7.0.20 | 8 CPU lógicas | 14 GiB (10 GiB disponibles en la consulta) | `sda` 931,5 GB (`/` 122,6 GB y `/home` 808,4 GB) y `nvme0n1` 447,1 GB sin montar | `/` 84 GB y `/home` 473 GB | Sin consultar |
 | Host B (consulta del 2026-12-14; por sus 30 GiB coincide con el portátil de clase) | Linux Mint | Sin consultar | 30 GiB (16 GiB disponibles; swap 15 GiB sin usar) | Sin consultar | Sin consultar | Sin consultar |
-| SERCOM (VM `Mikrotik ISO-FHW`, la CHR importada; la VM `Mikrotik` antigua queda apagada) | RouterOS CHR 7.24.7 (long-term), licencia `free` | 1 | 1024 MiB | 89,2 MiB (según RouterOS) | 69,1 MiB libres (según RouterOS) | nic1 en NAT y nic2 en la red interna `asir_lab` (consultado con `VBoxManage` el 2026-12-14) |
+| SERCOM (VM `SERCOM`, RouterOS x86 instalado desde la imagen del centro; la CHR importada `Mikrotik ISO-FHW` y la VM `Mikrotik` antigua se conservan apagadas) | RouterOS x86 7.24.5 (stable), licencia de prueba de 24 h | 1 | 256 MiB | 458,2 MiB | 438,1 MiB libres (según RouterOS) | `ether1` con `10.0.2.15/24` por DHCP y `ether2` con `192.168.34.1/24` |
 | DC01 | Windows Server 2025 Standard Evaluation, Desktop Experience | 2 | 4096 MB | 40 GB | Sin consultar | nic1 en red interna |
 | CLIWIN01 (VM `CLIWIN01`; nombre de Windows hoy `PC-COM-01`) | Windows 11 Pro | 2 | 4096 MB | 64 GB | Sin consultar | nic1 en red interna |
 | CLIWIN02 (VM `CLIWIN02`; nombre de Windows hoy `PC-ADM-01`) | Windows 11 Pro | 2 | 4096 MB | 64 GB | Sin consultar | nic1 en red interna |
@@ -69,6 +69,8 @@ Causas descartadas el 2026-12-14: los recursos de SERCOM (1 CPU al 0 % de carga 
 
 **Prueba con la imagen del centro (2026-12-14, 10:09).** El alumno reinstala SERCOM con la imagen de MikroTik de los recursos del centro, de la que procedía la instalación original que mostró «license expired». Queda por anotar la versión, el nivel de licencia y la configuración que traiga, y repetir las pruebas de conectividad. La VM de la CHR se conserva como alternativa hasta que la nueva funcione. Resultado a las 10:14: desde CLIWIN01 y CLIWIN02, `ping 192.168.34.1` recibe 4 de 4 respuestas en menos de 1 ms, sin pérdidas. Es coherente con la causa probable del límite de la licencia `free`, aunque por sí solo no la demuestra. En cambio, `ping 1.1.1.1` pierde el 100 % y `ping example.com` no resuelve el nombre, así que la salida a Internet de la instalación nueva aún no funciona (falta comprobar o configurar el cliente DHCP de `ether1` y el NAT).
 
+**Licencia de la instalación de la imagen del centro (2026-12-14, 10:16).** La nueva SERCOM es un RouterOS x86 (`board-name` x86), versión 7.24.5, con 256 MiB de RAM (57,6 MiB libres) y una licencia de prueba que caduca en 23 h 25 min. La documentación de MikroTik indica que un x86 recién instalado funciona en modo de prueba sin limitaciones durante 24 horas y que hay que registrar una licencia de nivel 1 (demo gratuita, con registro) o comprar una de pago; cuando la prueba termina, la VM se apaga, como ocurrió con la primera instalación. La clave se ata al identificador de software, que depende del disco, así que hay que registrarla antes de reinstalar o clonar. Estado de la red: el cliente DHCP de `ether1` está enlazado (`10.0.2.15/24`), `ether2` tiene `192.168.34.1/24` y la tabla NAT está vacía, por lo que los clientes no salen a Internet hasta crear la regla de enmascaramiento. La guía de requisitos del x86 con RouterOS 7 indica 512 MB de RAM más 8 MB por CPU y por interfaz adicional (unos 520 MB con una CPU y dos interfaces), por encima de los 256 MiB asignados.
+
 ## 5. Procedimiento de retorno, riesgos y limitaciones pendientes
 
 Cada valor anterior se anota antes de cambiarlo y se recupera desde la consola local si el equipo pierde conectividad.
@@ -86,6 +88,7 @@ Cada valor anterior se anota antes de cambiarlo y se recupera desde la consola l
 
 | Fuente | URL | Versión | Fecha de consulta |
 |---|---|---|---|
+| MikroTik, «x86 Licensing» (prueba de 24 horas, licencia de nivel 1 y requisitos de RAM) | https://manual.mikrotik.com/docs/getting-started/routeros-licensing/x86/ | Documentación 7.26 | 2026-12-14 |
 | MikroTik, «CHR licensing» (niveles de licencia y prueba de 60 días) | https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr/chr-licensing/ | Documentación vigente | 2026-12-09 |
 | MikroTik, «License Levels» (límite del nivel free: 1 Mbps de subida por interfaz) | https://help.mikrotik.com/docs/x/1QEF | Documentación vigente | 2026-12-09 |
 | TrueNAS Documentation Hub, «Hardware Guide» (requisitos mínimos de TrueNAS Community Edition) | https://www.truenas.com/docs/nightly/gettingstarted/tnhardwareguide/ | Documentación «nightly» | 2026-12-09 |

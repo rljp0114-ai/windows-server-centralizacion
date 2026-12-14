@@ -1,6 +1,7 @@
 # Entrega 2 · Preparación de los clientes Windows 11 Pro
 
 > Estado: **máquinas preparadas y con punto de retorno**; la unión al dominio es la tarea 7 · Última actualización: 2026-11-30
+> **Nota de 2026-12-14:** con el enunciado «Fortalesa digital» `PC-COM-01` pasa a llamarse `CLIWIN01` (`192.168.34.101`) y `PC-ADM-01` pasa a llamarse `CLIWIN02` (`192.168.34.102`), con puerta `192.168.34.1`. Las evidencias conservan los nombres con los que se hicieron. La puerta `192.168.34.3` que figura más abajo corresponde al direccionamiento anterior.
 
 ## 1. Necesidad de la empresa y resultado esperado
 

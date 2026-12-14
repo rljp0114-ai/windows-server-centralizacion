@@ -1,6 +1,7 @@
 # Entrega 2 · DNS del dominio (tarea 5)
 
 > Estado: **completada** · Última actualización: 2026-12-01
+> **Nota de 2026-12-14:** las comprobaciones y los cambios de DNS descritos corresponden al dominio anterior (`asirlab.lan`, DC01 `192.168.34.21`). Los cambios manuales (zona inversa y reenviadores) no los pide el enunciado nuevo, que indica que el DNS lo instala el asistente del dominio y que no se crean zonas ni registros a mano; se consultará al profesorado antes de repetirlos.
 
 ## 1. Necesidad de la empresa y resultado esperado
 

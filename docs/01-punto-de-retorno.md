@@ -2,6 +2,7 @@
 
 > Estado: **tarea 7 completada** · Última actualización: 2026-11-30
 > Esta tarea no modifica la configuración del servidor: crea y verifica los puntos de retorno desde VirtualBox.
+> **Nota de 2026-12-14:** los puntos de retorno se crearon con el direccionamiento anterior (DC01 `192.168.34.21`, puerta `192.168.34.3`). Al restaurarlos, el servidor vuelve a esos valores y habrá que ajustarlos a `192.168.34.11` y `192.168.34.1` (`docs/01-disseny-domini.md`, apartado 2.6).
 
 Este documento corresponde a la **tarea 7** de la Entrega 1: preparar una copia o un punto de retorno compatible con el estado actual y documentar cómo recuperarlo antes de instalar AD DS. Sigue el guion obligatorio de seis apartados.
 

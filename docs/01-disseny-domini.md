@@ -1,6 +1,7 @@
 # Entrega 1 · Diseño del dominio
 
-> Estado: **tarea 5 completada (diseño)** · Última actualización: 2026-11-30
+> Estado: **tarea 5 completada (diseño)** · Última actualización: 2026-12-14
+> **Actualización de 2026-12-14 al enunciado «Fortalesa digital»:** cambian la red (DC01 en `.11`, puerta `.1`), el dominio (`asix34.local`) y las máquinas (SERCOM, CLIWIN01, CLIWIN02, SERNAS, CLILIN01 y DC02 Server Core). Las OU, los grupos y los usuarios del enunciado nuevo difieren de los apartados 2.3 a 2.5 y se adaptan al llegar a la tarea correspondiente de la Entrega 2; hasta entonces esos apartados describen el diseño anterior. Los apartados 3.1 y 3.3 son un registro de lo observado y ejecutado el 2026-11-30 y no se modifican.
 > El diseño no se ha aplicado todavía: la implantación corresponde a la Entrega 2. Lo que sí se ha ejecutado es la preparación del servidor limpio (nombre, red e instantánea de partida) y la lectura del estado inicial del laboratorio (apartado 3.1).
 
 Este documento corresponde a la **tarea 5** de la Entrega 1: diseñar el dominio, el nombre DNS, las OU, los grupos, los equipos, los roles de cada VM y los recursos necesarios, manteniendo los cinco departamentos de la empresa y el direccionamiento ya asignado. Sigue el guion obligatorio de seis apartados.
@@ -13,7 +14,7 @@ La empresa tiene una única sede en Alcoi y cinco departamentos: Dirección, Adm
 
 **Resultado esperado:** un diseño completo y justificado que permita implantar el dominio en la Entrega 2 y ampliarlo (segundo controlador, GPO, recursos compartidos, LAPS) en la Entrega 3 sin cambiar nombres ni direccionamiento. El diseño debe:
 
-1. respetar el direccionamiento ya existente (red 192.168.34.0/24);
+1. respetar el direccionamiento asignado por el enunciado (red 192.168.34.0/24, puerta 192.168.34.1);
 2. reflejar la estructura de la empresa en el directorio;
 3. permitir gestionar permisos por grupo y no por usuario;
 4. caber en los recursos reales del equipo anfitrión.
@@ -36,19 +37,19 @@ Las recomendaciones históricas de Microsoft que se han consultado son estas:
 |---|---|---|
 | Subdominio de un dominio público propio | Es la práctica recomendada; permite certificados públicos y sincronización con servicios en la nube | La empresa del proyecto es ficticia y no posee ningún dominio registrado |
 | `.local` | Muy extendido | Desaconsejado: puede entrar en conflicto con mDNS, sobre todo con equipos Linux y macOS (que el proyecto estudia en la tarea 4) |
-| `.internal` | Sugerido por una guía antigua de Microsoft frente a `.local` | Se aparta del nombre `asirlab` empleado en la actividad anterior del laboratorio |
-| `asirlab.lan` | Conserva el nombre `asirlab` de la actividad anterior; es una red aislada | No es un subdominio registrado: no admite certificados públicos ni sincronización con Microsoft Entra |
+| `.internal` | Sugerido por una guía antigua de Microsoft frente a `.local` | No es el nombre que fija el enunciado |
+| `asix34.local` | Es el nombre que fija el enunciado para el puesto 34 | Usa el sufijo `.local`, desaconsejado por el posible conflicto con mDNS; no admite certificados públicos ni sincronización con Microsoft Entra |
 
-**Decisión:** nombre DNS **`asirlab.lan`** y nombre NetBIOS **`ASIRLAB`**.
+**Decisión:** nombre DNS **`asix34.local`** y nombre NetBIOS **`ASIX34`**, los que indica el enunciado («Fortalesa digital»). Hasta el 2026-12-09 el diseño usaba `asirlab.lan` y `ASIRLAB`.
 
-Motivos: conserva el nombre que ya utilizaba el laboratorio en la actividad anterior, la red es aislada, no se pretende publicar servicios ni sincronizar con la nube y la empresa ficticia no dispone de un dominio registrado. Como el dominio todavía no existe, cambiar este nombre antes de la promoción es una modificación sencilla; no lo será después.
+Motivos: lo fija el enunciado y no se diseña una infraestructura de nombres nueva; la red es aislada, no se pretende publicar servicios ni sincronizar con la nube y la empresa ficticia no dispone de un dominio registrado. Riesgo asumido: el sufijo `.local` puede entrar en conflicto con mDNS en equipos Linux, y el laboratorio incluye un Debian (CLILIN01); si aparece, se anota como incidencia. Cambiar el nombre es sencillo antes de promocionar y difícil después.
 
 ### 2.2 Estructura: un bosque, un dominio, una sede
 
-- **Un bosque con un único dominio** (`asirlab.lan`). El enunciado indica que no se pretende simular otras sedes. Un único dominio simplifica la administración y es suficiente para el tamaño de la empresa.
+- **Un bosque con un único dominio** (`asix34.local`). El enunciado indica que no se pretende simular otras sedes. Un único dominio simplifica la administración y es suficiente para el tamaño de la empresa.
 - **Un único sitio de AD** (el predeterminado), al existir una sola sede y una sola subred.
-- **Dos controladores de dominio**: DC01 (Entrega 2) y DC02 (Entrega 3).
-- **Sin DHCP.** El direccionamiento actual es estático y debe conservarse.
+- **Dos controladores de dominio**: DC01 (Entrega 2) y DC02 (Entrega 3), este último con Windows Server 2025 **Server Core** (obligatorio).
+- **Sin DHCP.** El direccionamiento es estático; DHCP, NAT y NTP no son tareas de la práctica.
 
 ### 2.3 Estructura de OU
 
@@ -57,7 +58,7 @@ Las OU reflejan los departamentos y sirven para dirigir las GPO y delegar tareas
 Los nombres de OU, grupos y usuarios se escriben **sin tildes ni eñes** (por ejemplo `Direccion`) para evitar problemas con scripts y herramientas.
 
 ```
-asirlab.lan
+asix34.local
 ├── Builtin, Users, Computers, Domain Controllers   (contenedores por defecto)
 └── OU=Alcoi
     ├── OU=Direccion
@@ -120,66 +121,59 @@ La matriz es una propuesta del diseño, pensada para que existan accesos permiti
 |---|---|---|
 | Usuario | `nombre.apellido`, sin tildes, máximo 20 caracteres | `marta.soler` |
 | Cuenta administrativa | `adm.` + nombre | `adm.marta` |
-| Equipo cliente | `PC-<DEP>-<NN>` (DEP: DIR, ADM, COM, PRO, SAT) | `PC-COM-01` |
-| Servidor | `DC` + número para controladores | `DC01`, `DC02` |
+| Equipo cliente | Nombres fijados por el enunciado | `CLIWIN01`, `CLIWIN02` y `CLILIN01` |
+| Servidor | Nombres fijados por el enunciado | `SERCOM`, `DC01`, `DC02` y `SERNAS` |
 | Grupo | `GG_` / `DL_` (apartado 2.4) | `GG_Comercial` |
 
 El nombre de un equipo no puede superar 15 caracteres (límite NetBIOS). Los usuarios son **ficticios**. Para la Entrega 2 se prevén al menos dos usuarios por departamento, de modo que existan pruebas de inicio de sesión con usuarios de grupos distintos.
 
 ### 2.6 Direccionamiento y DNS
 
-El laboratorio ya utiliza la red **192.168.34.0/24**, con la puerta de enlace en **192.168.34.3**. Esa puerta de enlace es la máquina MikroTik (apartado 3.1), que conecta la red interna `asir_lab` con la red del anfitrión.
+El laboratorio usa la red **192.168.34.0/24** (puesto 34), máscara 255.255.255.0 y puerta de enlace **192.168.34.1**. Esa puerta es SERCOM, una máquina RouterOS CHR con una interfaz WAN en NAT de VirtualBox y otra LAN en la red interna `asir_lab`. Sustituye a la MikroTik anterior, cuya licencia de prueba caducó (`docs/01-fase1-inventario.md`).
 
-| Elemento | Dirección | Estado |
+| Equipo | Dirección | Estado |
 |---|---|---|
-| Puerta de enlace (MikroTik) | 192.168.34.3 | existente |
-| DC01 | 192.168.34.21 | existente |
-| DC02 | 192.168.34.22 | prevista (Entrega 3) |
-| Cliente Windows 11 Home (no unible) | 192.168.34.100 | existente |
-| Clientes Windows 11 compatibles | 192.168.34.101 y 192.168.34.102 | previstas (Entrega 2) |
+| SERCOM | 192.168.34.1 | configurado el 2026-12-09 |
+| DC01 | 192.168.34.11 | previsto (hoy `.21`, pendiente de cambio) |
+| DC02 (Server Core) | 192.168.34.12 | previsto (Entrega 3) |
+| SERNAS (TrueNAS) | 192.168.34.21 | VM existente |
+| CLIWIN01 (estación de administración) | 192.168.34.101 | previsto (hoy `PC-COM-01`) |
+| CLIWIN02 (cliente de contraste) | 192.168.34.102 | previsto (hoy `PC-ADM-01`) |
+| CLILIN01 (Debian) | 192.168.34.121 | a instalar |
 
-- **DNS de los clientes:** solo el servidor DNS del dominio (192.168.34.21; más adelante también 192.168.34.22). Los servidores DNS públicos no conocen el dominio ni los registros SRV, por lo que **no deben figurar en los clientes del dominio**.
-- **DNS del propio DC01:** como primer controlador y servidor DNS, se apunta a sí mismo. Microsoft publica recomendaciones sobre la configuración DNS de los controladores que son también servidores DNS, que se aplicarán al incorporar DC02 en la Entrega 3.
-- **Reenviadores:** DC01 resolverá los nombres de internet reenviando a servidores DNS públicos (1.1.1.1 y 8.8.8.8), que los clientes ya alcanzan a través de la puerta de enlace.
-- **Zonas:** zona de búsqueda directa `asirlab.lan` integrada en AD y zona inversa `34.168.192.in-addr.arpa`.
+- **DNS antes del dominio:** el que indique el profesorado (sin determinar todavía). **Desde la Entrega 2** los clientes usan `192.168.34.11`, y **desde la Entrega 3** `192.168.34.11` y `192.168.34.12`. Los servidores DNS públicos no conocen el dominio ni los registros SRV, por lo que no deben figurar en los clientes del dominio.
+- **DNS de los controladores:** tras validar la replicación, DC01 usa `192.168.34.12` como preferido y `192.168.34.11` como alternativo, y DC02 al revés. SERNAS integrado y CLILIN01 usan `192.168.34.11` y `192.168.34.12`.
+- **Qué no se configura:** el DNS se instala con el asistente de AD DS; no se crean zonas ni registros a mano, ni reenviadores, y el profesorado revisa cualquier ajuste adicional del servicio.
 
 ### 2.7 Un controlador de dominio con una sola interfaz de red
 
-Un controlador con varias interfaces ("multihomed") puede registrar en el DNS direcciones que no corresponden a la red del dominio, y Microsoft documenta problemas de comunicación y de resolución por esa causa. **Decisión:** DC01 usa **una sola interfaz**, la de la red interna `asir_lab` (192.168.34.21), y sale a internet por la puerta de enlace 192.168.34.3. La VM tiene un único adaptador, en la red interna `asir_lab` (apartado 3.1), y no se añadirá ninguno más.
+Un controlador con varias interfaces ("multihomed") puede registrar en el DNS direcciones que no corresponden a la red del dominio, y Microsoft documenta problemas de comunicación y de resolución por esa causa. **Decisión:** DC01 usa **una sola interfaz**, la de la red interna `asir_lab` (192.168.34.11 según el enunciado), y sale a internet por SERCOM (192.168.34.1). La VM tiene un único adaptador, en la red interna `asir_lab` (apartado 3.1), y no se añadirá ninguno más.
 
 ### 2.8 Roles de cada VM y recursos
 
-**Equipo anfitrión de casa (dato aportado):** AMD Ryzen 5 3400G, 4 núcleos y 8 hilos con AMD-V, 16 GB de RAM, con unos 520 GB libres en la partición donde se almacenan las máquinas virtuales.
-
-**Equipo de clase (dato del inventario del laboratorio, repositorio `asir-lab`):** portátil ASUS ExpertBook B3605CCA, Intel Core Ultra 5 125H, 14 núcleos y 18 hilos, 32 GB de RAM (30 GiB visibles y 26 GiB disponibles el 17/11/2026), con el mismo SSD externo que el PC de casa. Los cálculos de este apartado toman como referencia el equipo más limitado (el de casa).
+**Equipo anfitrión (inventario del 2026-12-09, `docs/01-fase1-inventario.md`):** Linux Mint 22.3 con VirtualBox 7.0.20, 8 CPU lógicas, 14 GiB de RAM (10 GiB disponibles en la consulta) y 473 GB libres en la partición donde se guardan las máquinas virtuales. Los datos del equipo de casa y del portátil de clase que figuraban en versiones anteriores de este apartado se sustituyen por este inventario.
 
 **Mínimos oficiales de referencia:**
 - Windows Server 2025 con Desktop Experience: 2 GB de RAM como mínimo y 4 GB recomendados; 32 GB de disco como mínimo absoluto.
 - Windows 11: 4 GB de RAM, 2 núcleos y 64 GB de disco.
+- TrueNAS Community Edition: 8 GB de memoria como mínimo, según su guía de hardware (apartado 6).
 
-| VM | Rol | RAM actual | RAM propuesta | vCPU | Disco |
-|---|---|---|---|---|---|
-| MikroTik | Puerta de enlace y salida a internet | 256 MB | 256 MB | no indicado en la captura | 2 GB |
-| DC01 | Primer controlador, AD DS y DNS (Entrega 2) | 4096 MB | 4096 MB | 2 | 40 GB |
-| Cliente Windows 11 Home | Equipo no unible (prueba negativa y acceso SMB con credenciales) | 3072 MB | 3072 MB | 2 | 80 GB |
-| Clientes Windows 11 compatibles (2) | Unión al dominio y pruebas de inicio de sesión | — | **4096 MB** | 2 | 64 GB o más |
-| DC02 | Segundo controlador (Entrega 3) | — | 4096 MB con escritorio; 2048 MB si es Server Core | 2 | 40 a 60 GB |
+| VM | Rol | RAM actual | vCPU | Disco |
+|---|---|---|---|---|
+| SERCOM | RouterOS CHR: puerta de enlace, NAT y salida a internet | sin consultar | sin consultar | sin consultar |
+| DC01 | Primer controlador, AD DS y DNS (Entrega 2) | 4096 MB | 2 | 40 GB |
+| DC02 | Segundo controlador, Server Core (Entrega 3) | por crear | por decidir | por decidir |
+| CLIWIN01 | Windows 11 Pro; estación de administración | 4096 MB | 2 | 64 GB |
+| CLIWIN02 | Windows 11 Pro; cliente de contraste | 4096 MB | 2 | 64 GB |
+| SERNAS | TrueNAS; opción de almacenamiento (Entrega 3) | 3072 MB | 2 | dos discos de 20 GB |
+| CLILIN01 | Debian con escritorio | por decidir | por decidir | 20 GB |
 
-**Ajustes respecto a la situación actual:**
-- **DC01 tiene 4 GB**: es lo recomendado por el fabricante con escritorio, y tras instalar AD DS y DNS un margen de 2 GB sería insuficiente.
-- **Los clientes compatibles usan 4 GB**: el mínimo de Windows 11. El cliente Home actual funciona con 3 GB y no se modifica, ya que se usará poco.
-- **Disco adicional de DC01**: para los recursos compartidos (Entrega 3) y para las copias de seguridad (Entrega 4) conviene añadir discos virtuales aparte; una copia no debe residir en el mismo disco que lo que protege.
-
-**Máquinas encendidas simultáneamente (estimación):**
-
-| Fase | Máquinas encendidas | RAM de las VM | Margen para el anfitrión |
-|---|---|---|---|
-| Entrega 1 y 2 (un cliente a la vez) | MikroTik + DC01 + 1 cliente | 8,25 GB | unos 7,7 GB |
-| Entrega 3 | MikroTik + DC01 + DC02 + 1 cliente | 12,25 GB (10,25 GB con DC02 Server Core) | unos 3,7 GB (5,7 GB) |
-
-No se encenderán a la vez los dos clientes compatibles junto con ambos controladores: sumarían 16 GB y dejarían sin memoria al anfitrión. La unión de los dos clientes se hace de forma secuencial. En el portátil de clase esta limitación no se aplica: caben a la vez los dos controladores, los dos clientes compatibles, el cliente Home y la MikroTik (`docs/01-ampliacion-server-core.md`, apartado 3.5). Si en algún momento los recursos no permiten una ampliación, se documentará como N/C y se propondrá una prueba viable, como indica el enunciado.
-
-Los vCPU asignados a las máquinas Windows (2 por VM, máximo 6 en ejecución) caben en los 8 hilos del anfitrión.
+**Valoración de recursos:**
+- DC01 y los dos clientes Windows 11 ya cumplen el mínimo recomendado de su sistema.
+- SERNAS tiene 3 GB de RAM y la guía de TrueNAS indica 8 GB como mínimo: no cumple. Esto cuenta en la comparación entre SERNAS y DC01 de la Entrega 3.
+- Con 10 GiB disponibles en el anfitrión, la suma de DC01 (4 GB), un cliente (4 GB), DC02 Server Core (unos 2 GB) y SERCOM deja muy poco margen. Si no caben a la vez las máquinas de una prueba, se acordará un plan de ejecución con el profesorado, como indica el enunciado, y se anotará como N/C lo que no se pueda ejecutar.
+- Espacio en disco: la suma de las capacidades máximas de las VM del laboratorio (230 GB, sin DC02) cabe en los 473 GB libres.
+- Se estimaba antes memoria simultánea por fase; con el inventario nuevo esas cifras se repetirán cuando estén definidos DC02, CLILIN01 y SERCOM.
 
 ### 2.9 Servicios sobre los controladores y limitación
 
@@ -215,14 +209,14 @@ DC01 alojará AD DS y DNS (y, más adelante, los recursos SMB). Con solo dos ser
 
 | Aspecto | Decisión |
 |---|---|
-| Nombre DNS / NetBIOS | `asirlab.lan` / `ASIRLAB` |
-| Estructura | Un bosque, un dominio, un sitio; dos controladores (DC01, DC02) |
+| Nombre DNS / NetBIOS | `asix34.local` / `ASIX34` |
+| Estructura | Un bosque, un dominio, un sitio; dos controladores (DC01 y DC02 Server Core) |
 | OU | `Alcoi` con una OU por departamento (subOU `Usuarios` y `Equipos`) y OU `Administradores`, `Grupos`, `Servidores` y `Pruebas` |
 | Permisos | Modelo AGDLP: `GG_<Departamento>` y `DL_<Recurso>_<L/M>` |
-| Direccionamiento | Se conserva 192.168.34.0/24; DC02 en .22; clientes compatibles en .101 y .102 |
-| DNS de clientes | Únicamente los controladores del dominio |
+| Direccionamiento | 192.168.34.0/24; SERCOM .1, DC01 .11, DC02 .12, SERNAS .21, CLIWIN01 .101, CLIWIN02 .102 y CLILIN01 .121 |
+| DNS de clientes | Antes del dominio, el que indique el profesorado; después, únicamente los controladores del dominio |
 | DHCP | No se implanta |
-| DC01 | Una sola interfaz; nombre `DC01` ya aplicado antes de promocionar; 4 GB de RAM |
+| DC01 | Una sola interfaz; nombre `DC01`; IP `192.168.34.11` según el enunciado; 4 GB de RAM |
 
 ### 3.3 Configuración aplicada
 
@@ -246,7 +240,9 @@ Esta tarea es de diseño. Las comprobaciones del apartado 3.1 son de solo lectur
 - El DNS público del cliente es una configuración incompatible con el dominio. La comprobación práctica (resolución de nombres y comunicación entre cliente y servidor) se realiza en la tarea 6.
 - El resultado esperado de la unión del cliente Home sigue siendo negativo (tarea 3).
 
-**Incidencias:** se partía de una VM de la actividad anterior que ya contenía un dominio `asirlab.lan` con su controlador. Para ejecutar la Entrega 2 desde cero, tal como plantea el enunciado, se sustituyó por una VM nueva.
+**Incidencias del 2026-12-14:** el enunciado nuevo («Fortalesa digital») cambia la red, el dominio y las máquinas; este documento se ajusta y los apartados que no se tocan se señalan en la cabecera. SERCOM pasa de la MikroTik antigua a una CHR por la caducidad de la licencia de prueba.
+
+**Incidencias anteriores:** se partía de una VM de la actividad anterior que ya contenía un dominio `asirlab.lan` con su controlador. Para ejecutar la Entrega 2 desde cero, tal como plantea el enunciado, se sustituyó por una VM nueva.
 
 ---
 
@@ -255,8 +251,8 @@ Esta tarea es de diseño. Las comprobaciones del apartado 3.1 son de solo lectur
 **Retorno:** instantánea `limpio-sin-AD` (apartado 3.3). Antes de cada cambio de la Entrega 2 se preparará además una copia y un punto de retorno específicos (tarea 7).
 
 **Riesgos del diseño:**
-- **Nombre del dominio:** `asirlab.lan` no sigue la práctica recomendada (subdominio registrado) y es difícil de cambiar tras la promoción. Se acepta al ser un laboratorio aislado.
-- **Recursos del anfitrión:** 16 GB obligan a no encender todas las máquinas a la vez. Si se supera ese límite, se documentará como N/C.
+- **Nombre del dominio:** `asix34.local` no sigue la práctica recomendada (subdominio registrado), usa el sufijo `.local` y es difícil de cambiar tras la promoción. Lo fija el enunciado y se acepta al ser un laboratorio aislado.
+- **Recursos del anfitrión:** 14 GiB obligan a no encender todas las máquinas a la vez. Si se supera ese límite, se documentará como N/C.
 - **Recursos en un controlador de dominio:** limitación descrita en el apartado 2.9.
 
 **Limitaciones y su motivo:**
@@ -264,7 +260,7 @@ Esta tarea es de diseño. Las comprobaciones del apartado 3.1 son de solo lectur
 - El modelo AGDLP se ha consultado en fuentes no oficiales que lo describen como recomendación de Microsoft.
 - La estructura de OU, los nombres, la matriz de acceso y la asignación de memoria son **elaboración propia** a partir del enunciado y de los datos del laboratorio; no proceden de una norma.
 - Las cifras de memoria simultánea del apartado 2.8 son una estimación; no se ha medido el consumo real.
-- La memoria total del anfitrión (16 GB) es un dato aportado y no figura en las capturas.
+- La memoria total del anfitrión (14 GiB) procede de la consulta `free -h` del 2026-12-09 (`evidencies/01/2026-12-09_host-inventario.txt`).
 
 ---
 
@@ -282,6 +278,8 @@ Consultadas el **2026-11-30**.
 - Buenas prácticas de configuración DNS del cliente (Microsoft Learn): https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/best-practices-for-dns-client-settings
 - Requisitos de hardware de Windows Server (Microsoft Learn): https://learn.microsoft.com/en-us/windows-server/get-started/hardware-requirements?tabs=cpu
 - Requisitos de Windows 11 (Microsoft Learn): https://learn.microsoft.com/windows/whats-new/windows-11-requirements
+
+- Guía de hardware de TrueNAS Community Edition (requisitos mínimos): https://www.truenas.com/docs/nightly/gettingstarted/tnhardwareguide/ (consultada el 2026-12-09)
 
 **Fuentes complementarias no oficiales:**
 - AGDLP (Wikipedia): https://en.wikipedia.org/wiki/AGDLP

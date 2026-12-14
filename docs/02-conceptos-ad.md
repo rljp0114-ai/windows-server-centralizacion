@@ -21,18 +21,18 @@ La empresa tiene cinco departamentos (Dirección, Administración, Comercial, Pr
 
 | Concepto | Qué es | En la empresa y el laboratorio |
 |---|---|---|
-| **Dominio** | Contenedor lógico donde se administran usuarios, equipos, grupos y otros objetos. La base de datos con todos los objetos se guarda en cada controlador de dominio. Es también una unidad de administración: el dominio tiene una cuenta Administrador y un grupo Domain Admins, cuyos miembros controlan por defecto todos los objetos | `asirlab.lan` (NetBIOS `ASIRLAB`) |
+| **Dominio** | Contenedor lógico donde se administran usuarios, equipos, grupos y otros objetos. La base de datos con todos los objetos se guarda en cada controlador de dominio. Es también una unidad de administración: el dominio tiene una cuenta Administrador y un grupo Domain Admins, cuyos miembros controlan por defecto todos los objetos | `asix34.local` (NetBIOS `ASIX34`) |
 | **Bosque** | Conjunto de uno o varios dominios que comparten una estructura lógica común, el esquema (definiciones de clases y atributos), la configuración (sitios y replicación) y el catálogo global. Define un único directorio y es el límite de seguridad | Un único bosque con un solo dominio |
 | **Controlador de dominio (DC)** | Servidor Windows que ejecuta AD DS y responde a las peticiones de inicio de sesión. Todo dominio necesita al menos uno. Cada DC guarda una copia de la base de datos (el archivo `Ntds.dit`) y **cualquiera puede aceptar cambios**, que se replican a los demás (replicación multimaestro) | `DC01` (Entrega 2) y `DC02` (Entrega 3) |
 | **Unidad organizativa (OU)** | Contenedor dentro de un dominio para agrupar objetos con fines administrativos: aplicar directivas de grupo (GPO) o **delegar** la administración. Puede anidarse | `Alcoi` con una OU por departamento y, dentro, `Usuarios` y `Equipos` |
 | **Grupo de seguridad** | Colección de usuarios, equipos y otros grupos a la que se **asignan permisos** sobre recursos compartidos. Existe también el grupo de distribución, que solo sirve para listas de correo. Todo grupo tiene un ámbito: local de dominio, global o universal | `GG_<Departamento>` (global, personas) y `DL_<Recurso>_<L/M>` (local de dominio, permisos), modelo AGDLP |
-| **Cuenta de equipo** | Cada equipo Windows unido a un dominio tiene su propia cuenta, que funciona como la de un usuario: es una entidad de seguridad con nombre y contraseña. Se crea al unir el equipo (o antes, desde el servidor) y permite que el equipo se autentique ante el DC por un canal seguro | `PC-COM-01` y `PC-ADM-01` |
+| **Cuenta de equipo** | Cada equipo Windows unido a un dominio tiene su propia cuenta, que funciona como la de un usuario: es una entidad de seguridad con nombre y contraseña. Se crea al unir el equipo (o antes, desde el servidor) y permite que el equipo se autentique ante el DC por un canal seguro | `CLIWIN01` y `CLIWIN02` |
 
 ### 2.2 Cómo se relacionan
 
 ```
-Bosque: asirlab.lan
- └── Dominio: asirlab.lan
+Bosque: asix34.local
+ └── Dominio: asix34.local
       ├── Controladores de dominio: DC01 (y DC02 más adelante)
       └── OU Alcoi
            ├── OU Comercial ── Usuarios, Equipos   (usuarios, cuentas de equipo)

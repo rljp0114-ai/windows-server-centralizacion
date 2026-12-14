@@ -1,17 +1,17 @@
 # Fase 1 · Inventario, adaptadores, nombres e IP
 
-> Fase: 1 · Fecha de inicio: 2026-12-09 · Estado: en curso
+> Entrega 1 (fase 1 del enunciado «Fortalesa digital») · Fecha de inicio: 2026-12-09 · Estado: en curso
 > Equipos implicados: host, SERCOM (MikroTik), DC01, CLIWIN01, CLIWIN02 · Identidad: administrador local del laboratorio
 
 ## 1. Necesidad de la empresa y resultado esperado
 
 Antes de centralizar identidades hay que conocer el hardware virtual disponible y dejar cada máquina con su nombre y su IP. Resultado esperado: inventario completo, SERCOM con WAN y LAN, nombres e IP según la tabla del enunciado sin duplicados, y recursos suficientes para ejecutar a la vez los dos DC y un cliente en la fase 3.
 
-## 2. Investigación previa
+## 2. Explicación técnica de la tecnología, requisitos y alternativas
 
 Pendiente de redactar con palabras propias y fuente oficial (host y VM, recursos, y lectura de IP, puerta y DNS). Las ediciones y la licencia de Windows Server 2025 y las diferencias Core y Desktop están en `docs/01-servicios-windows-server.md` y `docs/01-ampliacion-server-core.md`.
 
-## 3. Registro de cambios
+## 3. Estado anterior, decisiones y configuración aplicada
 
 ### 3.1 Inventario (estado a fecha de la anotación)
 
@@ -49,7 +49,7 @@ Otras VM registradas en VirtualBox que no figuran en el enunciado: `W11`, `Windo
 | CLIWIN01 | `PC-COM-01` | `CLIWIN01`, 192.168.34.101 | | |
 | CLIWIN02 | `PC-ADM-01` | `CLIWIN02`, 192.168.34.102 | | |
 
-## 4. Pruebas positivas y negativas, incidencias
+## 4. Pruebas positivas, negativas e incidencias
 
 **Adaptadores.** DC01, CLIWIN01 y CLIWIN02 solo tienen un adaptador en red interna, como pide el enunciado. La VM `Mikrotik` tiene dos y su adaptador de salida (nic1) estaba en modo puente; el enunciado indica una interfaz WAN en modo NAT de la plataforma de virtualización. En modo puente la VM queda en la red física del host, y expone el lado WAN de SERCOM a esa red. El 2026-12-09 se cambió a NAT (apartado 3.2). Se comprobó la IP WAN y la salida a Internet.
 
@@ -60,24 +60,20 @@ Otras VM registradas en VirtualBox que no figuran en el enunciado: `W11`, `Windo
 
 Pendiente: acceso a Internet desde cada equipo, acceso a SERNAS cuando exista, y prueba de desconectar y reconectar el adaptador de CLIWIN01.
 
-## 5. Retorno, riesgos y límites
+## 5. Procedimiento de retorno, riesgos y limitaciones pendientes
 
 Cada valor anterior se anota antes de cambiarlo y se recupera desde la consola local si el equipo pierde conectividad.
 
-## 6. Autoevaluación de la fase
+### Estado de lo trabajado
 
-Pendiente hasta cerrar la fase.
-
-## 7. Estado de lo trabajado
-
-| Elemento | Comprobado | Solo investigado | Pendiente |
+| Elemento | Ejecutado | Simulado | Pendiente |
 |---|---|---|---|
 | Inventario | | | Todo |
 | Adaptadores | | | Todo |
 | Nombres e IP | | | Todo |
 | Recursos del host | | | Todo |
 
-## 8. Fuentes oficiales y uso de IA
+## 6. Fuentes oficiales, URL, versión y fecha de consulta
 
 | Fuente | URL | Versión | Fecha de consulta |
 |---|---|---|---|

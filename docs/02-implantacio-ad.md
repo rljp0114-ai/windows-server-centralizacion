@@ -1,6 +1,7 @@
 # Entrega 2 · Instalación de AD DS y DNS y promoción de DC01 (tarea 4)
 
 > Estado: **DC01 es el primer controlador de `asirlab.lan`**; quedan tres incidencias abiertas (apartado 4) · Última actualización: 2026-12-01
+> **Nota de 2026-12-14:** este documento registra la promoción real de DC01 como primer controlador de `asirlab.lan` con la IP `192.168.34.21`. El enunciado nuevo exige el dominio `asix34.local` y DC01 en `192.168.34.11`, por lo que la práctica se rehace con esos valores. Mientras no se haga, este registro describe el dominio anterior y no el vigente.
 
 ## 1. Necesidad de la empresa y resultado esperado
 

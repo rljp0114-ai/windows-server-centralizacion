@@ -72,17 +72,8 @@ Los documentos de la fase 2 ya escritos describen el dominio `asirlab.lan`; se m
 
 **Uso de IA:** se ha utilizado la IA para fines de documentación.
 
-## 8. Modo de trabajo adaptado
+## 8. Modo de trabajo
 
-El método de trabajo anterior (guion de seis apartados) se sustituye por el cuaderno de trabajo que pide el enunciado. La plantilla `docs/_plantilla.md` y el apartado «Modo de trabajo» del `README.md` recogen la nueva estructura.
+El método de trabajo no cambia: se mantienen el guion de seis apartados (`docs/_plantilla.md`), las entregas 1 a 4, los estados ejecutado, simulado y pendiente, las reglas del repositorio público (sin contraseñas, claves ni datos reales, con identificadores ocultos), los nombres `AAAA-MM-DD_tema` de las evidencias, el registro formal y la declaración de uso de IA. Tras cada tarea se explica en lenguaje llano qué se ha hecho y qué ha cambiado en git.
 
-| Antes | Ahora |
-|---|---|
-| Guion fijo de seis apartados por entrega | Plantilla de cuaderno: necesidad, investigación (qué es, para qué, dependencias, riesgo, verificar, deshacer), registro de cambios, pruebas, retorno, autoevaluación, estado y fuentes |
-| Estados ejecutado, simulado y pendiente | Comprobado, solo investigado y pendiente |
-| Documento por entrega | Un documento por tarea o grupo de tareas dentro de cada fase |
-| Se pedían entregas | No hay entregas parciales ni nota; el cuaderno sirve para aprender, diagnosticar y recibir orientación |
-| — | Se anota el valor anterior antes de cada cambio y se prueba con sesiones nuevas de usuario estándar |
-| — | Las dudas y los avisos del asistente se contrastan con el profesorado antes de seguir |
-
-Se mantienen las reglas del repositorio público (sin contraseñas, claves ni datos reales, con identificadores ocultos), los nombres `AAAA-MM-DD_tema` para las evidencias, el registro formal y la declaración de uso de IA.
+Lo que se ajusta al enunciado nuevo es solo lo que este fija: la red y las IP, el dominio, las máquinas y, al llegar a cada tarea, las OU, los grupos y la política de cuenta.

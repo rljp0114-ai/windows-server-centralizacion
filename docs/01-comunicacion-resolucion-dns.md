@@ -2,6 +2,7 @@
 
 > Estado: **tarea 6 completada** · Última actualización: 2026-11-30
 > Esta tarea solo realiza comprobaciones de lectura; no modifica ningún equipo.
+> **Nota de 2026-12-14:** este documento registra las comprobaciones del 2026-11-30 con el direccionamiento anterior (DC01 `192.168.34.21`, puerta `192.168.34.3` y dominio previsto `asirlab.lan`). Con el enunciado «Fortalesa digital» los valores vigentes son DC01 `192.168.34.11`, puerta `192.168.34.1` (SERCOM) y dominio `asix34.local`; ver `docs/01-disseny-domini.md` apartado 2.6.
 
 Este documento corresponde a la **tarea 6** de la Entrega 1: comprobar la comunicación entre el servidor y un cliente Windows 11 de pruebas, y la resolución de nombres que necesitará el dominio. Sigue el guion obligatorio de seis apartados.
 

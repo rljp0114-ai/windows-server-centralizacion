@@ -13,7 +13,7 @@ Para que un trabajador inicie sesión en cualquier equipo con su cuenta, el equi
 
 | Tecnología | Función | Tipo |
 |---|---|---|
-| **DNS** | Traduce nombres a direcciones y, en Active Directory, **localiza** los controladores de dominio mediante registros SRV (p. ej. `_ldap._tcp.dc._msdcs.asirlab.lan`). Sin DNS correcto el cliente no encuentra el dominio | Resolución de nombres y localización |
+| **DNS** | Traduce nombres a direcciones y, en Active Directory, **localiza** los controladores de dominio mediante registros SRV (p. ej. `_ldap._tcp.dc._msdcs.asix34.local`). Sin DNS correcto el cliente no encuentra el dominio | Resolución de nombres y localización |
 | **Kerberos** | Protocolo de **autenticación** basado en tickets. Windows implementa Kerberos v5 y es el método preferido en dominios AD | Autenticación |
 | **LDAP** | Protocolo para **consultar y modificar el directorio** (usuarios, grupos, equipos). Puertos 389 (sin cifrar o STARTTLS) y 636 (LDAPS); catálogo global en 3268/3269 | Acceso al directorio |
 | **NTLM** | Protocolo antiguo de **autenticación** por desafío y respuesta. Hoy se usa sobre todo como alternativa cuando Kerberos no es posible | Autenticación (heredada) |
@@ -50,7 +50,7 @@ Active Directory **usa LDAP como protocolo del directorio**, pero LDAP no equiva
 
 ### 2.6 Requisitos y alternativas
 
-- **DNS:** los clientes deben usar solo `192.168.34.21` como DNS (el DNS público no conoce `asirlab.lan`, comprobado en la tarea 6 de la Entrega 1).
+- **DNS:** los clientes deben usar solo las IP de los controladores como DNS (`192.168.34.11` y, desde la Entrega 3, también `192.168.34.12`). El DNS público no conoce el dominio; se comprobó en la tarea 6 de la Entrega 1 con el dominio anterior `asirlab.lan`.
 - **Hora:** Kerberos exige relojes cercanos entre cliente y DC; por defecto la tolerancia es de 5 minutos (dato de conocimiento general no contrastado en las fuentes consultadas: se verificará en la tarea 4 con `w32tm`).
 - **Nombres:** Kerberos funciona con nombre, no con IP; con IP se recurre a NTLM.
 - **Alternativas:** autenticación local por equipo (sin centralizar) o directorio LDAP independiente (OpenLDAP) sin Kerberos de Windows. Descartadas: AD ofrece las tres funciones integradas.
@@ -63,7 +63,7 @@ Active Directory **usa LDAP como protocolo del directorio**, pero LDAP no equiva
 
 ## 4. Pruebas positivas, negativas e incidencias
 
-Se ejecutarán durante la entrega: `nslookup -type=SRV _ldap._tcp.dc._msdcs.asirlab.lan` (tarea 5), `klist` (tarea 9) y comprobación de acceso por IP frente a acceso por nombre (tarea 9, para ver NTLM frente a Kerberos). Resultado esperado negativo: si el cliente usa DNS público, el dominio no se encuentra. Incidencias: ninguna.
+Se ejecutarán durante la entrega: `nslookup -type=SRV _ldap._tcp.dc._msdcs.asix34.local` (tarea 5), `klist` (tarea 9) y comprobación de acceso por IP frente a acceso por nombre (tarea 9, para ver NTLM frente a Kerberos). Resultado esperado negativo: si el cliente usa DNS público, el dominio no se encuentra. Incidencias: ninguna.
 
 ## 5. Retorno, riesgos y limitaciones
 

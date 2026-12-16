@@ -153,7 +153,7 @@ Un controlador con varias interfaces ("multihomed") puede registrar en el DNS di
 
 **Equipos anfitriones (`docs/01-fase1-inventario.md`):** se trabaja con dos equipos con Linux Mint y VirtualBox.
 - **Equipo de casa** (consulta del 2026-12-09): 8 CPU lógicas, 14 GiB de RAM (10 GiB disponibles en la consulta) y 473 GB libres donde se guardan las máquinas virtuales. Coincide con el AMD Ryzen 5 3400G con 16 GB que se indicó en versiones anteriores de este apartado.
-- **Portátil de clase** (consulta del 2026-12-14): 30 GiB de RAM (16 GiB disponibles con tres VM encendidas). Antes se describió como ASUS ExpertBook B3605CCA, Intel Core Ultra 5 125H y 32 GB; falta consultar `lscpu` y el espacio en disco.
+- **Portátil de clase** (consulta del 2026-12-14): 30 GiB de RAM (16 GiB disponibles con tres VM encendidas). Antes se describió como ASUS ExpertBook B3605CCA, Intel Core Ultra 5 125H y 32 GB; consulta del 2026-12-16: Intel Core Ultra 5 125H con 18 CPU lógicas, VT-x, y `/home` con 795 GB de los que quedan 431 GB libres.
 
 Los cálculos de este apartado toman como referencia el equipo más limitado (el de casa).
 

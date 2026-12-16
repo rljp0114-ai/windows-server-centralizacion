@@ -20,11 +20,11 @@ El host es Linux Mint con VirtualBox. Las consultas del host se hacen con herram
 | Máquina | Sistema y edición | CPU virtuales | RAM | Disco(s) | Espacio libre | Adaptadores |
 |---|---|---|---|---|---|---|
 | Host A (consulta del 2026-12-09; por sus 8 CPU y 14 GiB coincide con el equipo de casa) | Linux Mint 22.3 (Zena), VirtualBox 7.0.20 | 8 CPU lógicas | 14 GiB (10 GiB disponibles en la consulta) | `sda` 931,5 GB (`/` 122,6 GB y `/home` 808,4 GB) y `nvme0n1` 447,1 GB sin montar | `/` 84 GB y `/home` 473 GB | Sin consultar |
-| Host B (consulta del 2026-12-14; por sus 30 GiB coincide con el portátil de clase) | Linux Mint | Sin consultar | 30 GiB (16 GiB disponibles; swap 15 GiB sin usar) | Sin consultar | Sin consultar | Sin consultar |
+| Host B (consulta del 2026-12-14 y del 2026-12-16; por sus 30 GiB coincide con el portátil de clase) | Linux Mint | 18 CPU lógicas (Intel Core Ultra 5 125H, 14 núcleos, 2 hilos por núcleo) | 30 GiB (16 GiB disponibles; swap 15 GiB sin usar) | `/dev/sda3` montada en `/home`: 795 GB (325 GB usados) | `/home` 431 GB (43 % usado) | VT-x |
 | SERCOM (VM `Mikrotik ISO-FHW`, RouterOS CHR importada desde OVA; la VM `SERCOM` con RouterOS x86 y la VM `Mikrotik` antigua se conservan apagadas) | RouterOS CHR, licencia gratuita (1 Mbps de subida por interfaz) | ver `evidencies/01/2026-12-14_sercom-recursos.txt` | ver evidencia | ver evidencia | ver evidencia | `ether1` por DHCP (NAT del virtualizador) y `ether2` con `192.168.34.1/24` |
 | DC01 | Windows Server 2025 Standard Evaluation, Desktop Experience | 2 | 4096 MB | 40 GB | Sin consultar | nic1 en red interna |
-| CLIWIN01 (VM `CLIWIN01`; nombre de Windows hoy `PC-COM-01`) | Windows 11 Pro | 2 | 4096 MB | 64 GB | Sin consultar | nic1 en red interna |
-| CLIWIN02 (VM `CLIWIN02`; nombre de Windows hoy `PC-ADM-01`) | Windows 11 Pro | 2 | 4096 MB | 64 GB | Sin consultar | nic1 en red interna |
+| CLIWIN01 (VM `CLIWIN01`; nombre de Windows hoy `PC-COM-01`) | Windows 11 Pro | 2 | 4096 MB | 64 GB | 38,6 GiB libres de 62,9 GiB (2026-12-16) | nic1 en red interna |
+| CLIWIN02 (VM `CLIWIN02`; nombre de Windows hoy `PC-ADM-01`) | Windows 11 Pro | 2 | 4096 MB | 64 GB | 38,0 GiB libres de 62,9 GiB (2026-12-16) | nic1 en red interna |
 | SERNAS (VM `TrueNAS`, existe) | TrueNAS, versión sin consultar | 2 | 3072 MB | Dos discos de 20 GB | Sin consultar | nic1 en red interna; nic2 y nic3 en solo anfitrión |
 | CLILIN01 (VM `CLILIN01` registrada en VirtualBox; sistema por instalar) | Debian con escritorio | A decidir | A decidir | Un disco de 20 GB ya registrado | — | Red interna |
 | DC02 (fase 3, a crear) | Windows Server 2025 Server Core | | | | | LAN interna |

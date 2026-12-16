@@ -1,0 +1,13 @@
+Evidencia: host de clase (Host B) - CPU y disco - 2026-12-16
+Estado: ejecutado. Datos transcritos de una captura; se omiten el nombre del equipo y del usuario.
+
+$ lscpu | head -n 20
+Arquitectura: x86_64 | modo(s) de operacion: 32-bit, 64-bit
+CPU(s): 18 (lista 0-17)
+Nombre del modelo: Intel(R) Core(TM) Ultra 5 125H
+Hilo(s) por nucleo: 2 | Nucleo(s) por socket: 14 | Socket(s): 1
+CPU MHz max.: 4500 | CPU MHz min.: 400
+Virtualizacion: VT-x
+
+$ df -h /home
+/dev/sda3   Tamano 795G   Usados 325G   Disp 431G   Uso 43%   Montado en /home

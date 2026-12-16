@@ -1,0 +1,13 @@
+Evidencia: espacio libre y red de los clientes - 2026-12-16
+Estado: ejecutado. Datos transcritos de capturas.
+
+[CLIWIN01] Get-Volume -DriveLetter C | Select-Object Size, SizeRemaining
+  Size 67540873216 (62,9 GiB) | SizeRemaining 41487667200 (38,6 GiB)
+[CLIWIN02] Get-Volume -DriveLetter C | Select-Object Size, SizeRemaining
+  Size 67540873216 (62,9 GiB) | SizeRemaining 40789319680 (38,0 GiB)
+
+[CLIWIN01] Estado de red a las 12:33 (hora local) con SERCOM = CHR
+  Mascara 255.255.255.0 | Puerta de enlace 192.168.34.1
+  ping 192.168.34.1 -> 4/4 respuestas, <1 ms, 0 % perdidos
+  curl.exe -I https://example.com -> HTTP/1.1 200 OK
+Nota: en esta captura no se muestra la fase con el adaptador desconectado; la prueba de desconexion no queda evidenciada.
